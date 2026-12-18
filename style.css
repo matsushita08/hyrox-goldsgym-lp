@@ -70,8 +70,23 @@ h3 { font-size:22px }
   src:url("assets/fonts/hero-jp.ttf") format("truetype");
 }
 .hero { isolation:isolate; position:relative; background:#111; color:white; text-align:center }
-.hero-photo, .hero::after { position:absolute; inset:0; width:100%; height:100%; z-index:-1 }
-.hero-photo { object-fit:cover; object-position:50% 50% }
+.hero-photos, .hero::after { position:absolute; inset:0; width:100%; height:100%; z-index:-1 }
+.hero-photos { overflow:hidden; pointer-events:none }
+.hero-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+.hero-photo[data-exercise="farmers-carry"] { object-position:50% 8% }
+.hero-photo[data-exercise="sled-push"] { object-position:55% 74% }
+.hero-photo[data-exercise="burpee"] { object-position:50% 10% }
+.hero-photo[data-exercise="rowing"] { object-position:40% 65% }
+.hero-photo[data-exercise="sled-pull"], .hero-photo[data-exercise="burpee"] { filter:brightness(.72) }
+.photo-toggle {
+  display:grid; place-items:center; width:44px; height:44px; border-radius:50%;
+  position:absolute; right:clamp(10px,2vw,28px); top:clamp(10px,2vw,28px);
+  background:#10101280; border:1px solid #ffffff55;
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+}
+.photo-toggle svg { fill:currentColor; stroke:none }
+.photo-toggle:not(.is-paused) .play-mark, .photo-toggle.is-paused .pause-mark { display:none }
+.photo-toggle:focus-visible { outline-color:white }
 .hero::after {
   content:"";
   background:linear-gradient(180deg,#0304064d,#03040673 42%,#030406a8 76%,#030406bd);
@@ -108,7 +123,10 @@ h3 { font-size:22px }
   .hero-compare:hover { background:#181818bf }
 }
 @media(max-width:740px) {
-  .hero-photo { object-position:37% center }
+  .hero-photo[data-exercise="sandbag-lunges"] { object-position:37% center }
+  .hero-photo[data-exercise="rowing"] { object-position:22% center }
+  .hero-photo[data-exercise="sled-pull"] { object-position:31% center }
+  .hero-photo[data-exercise="sled-push"] { object-position:58% center }
   .hero::after { background:linear-gradient(180deg,#08080940,#08080973 37%,#080809c2 75%,#080809c9) }
   .hero-content { min-height:0; padding:clamp(54px,16vw,84px) 0 36px }
   .hero h1 { font-size:clamp(33px,9.65vw,50px); line-height:1.24 }

@@ -7,7 +7,7 @@
   <meta name="description" content="GOLD'S GYMのハイロックストレーニングクラブ（HYROX TRAINING CLUB）の対応店舗、種目ルール、設備比較、体験予約をまとめた公式ページです。">
   <link rel="preload" as="font" href="assets/fonts/hero-latin.ttf" type="font/ttf" crossorigin>
   <link rel="preload" as="font" href="assets/fonts/hero-jp.ttf" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=approved-hero">
+  <link rel="stylesheet" href="style.css?v=race-photos">
   <link rel="icon" href="assets/images/golds-gym-official-symbol.svg">
   <meta name="theme-color" content="#0b0b0c">
 </head>
@@ -35,10 +35,12 @@
 
   <main id="main-content" tabindex="-1">
   <section class="hero">
-    <img class="hero-photo" src="assets/hyrox-events/sandbag-lunges.jpeg"
+    <div class="hero-photos" aria-hidden="true">
+      <img class="hero-photo" data-exercise="sandbag-lunges" src="assets/hyrox-events/sandbag-lunges.jpeg"
          srcset="assets/mobile/sandbag-lunges.webp 840w, assets/hyrox-events/sandbag-lunges.jpeg 1600w"
          sizes="(max-width: 740px) 820px, 100vw" width="1600" height="1067" fetchpriority="high"
-         alt="HYROXの大会でサンドバッグを肩に担いでランジをする選手たち">
+         alt="">
+    </div>
     <div class="container hero-content">
       <h1>
         <span class="hero-name">HYROX</span> <span class="hero-training">トレーニングを</span><span class="hero-start">始めるなら</span>
@@ -51,6 +53,12 @@
         <a href="#equipment" class="hero-compare">設備を比較する</a>
       </div>
     </div>
+    <button class="photo-toggle" type="button" hidden aria-label="写真の自動切り替えを一時停止">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="pause-mark" d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+        <path class="play-mark" d="M7 4v16l13-8z"/>
+      </svg>
+    </button>
   </section>
 
   <section class="stores" id="stores">
@@ -975,6 +983,6 @@
     </div>
   </dialog>
 
-  <script src="script.js?v=approved-hero"></script>
+  <script src="script.js?v=race-photos"></script>
 </body>
 </html>

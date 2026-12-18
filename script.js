@@ -391,6 +391,108 @@ const exerciseKeys = Object.keys(ruleDetails);
 const exercises = exerciseKeys.map((key, index) => ({
   key, ...ruleDetails[key], photo: $$('.equipment-heading img')[index].src
 }));
+// Keep the approved lunges photo on first paint, then follow the race order.
+// Decode only the next slide; keep the last image underneath until the fade ends.
+function setupRacePhotos() {
+  const stage = $('.hero-photos');
+  const toggle = $('.photo-toggle');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const originals = {
+    skierg: ['skierg.webp', 500],
+    'sled-push': ['sled-push.jpeg', 1600],
+    'sled-pull': ['sled-pull.jpeg', 1600],
+    burpee: ['burpee-broad-jump.jpg', 1472],
+    rowing: ['rowing.jpeg', 1200],
+    'farmers-carry': ['farmers-carry.jpeg', 1600],
+    'sandbag-lunges': ['sandbag-lunges.jpeg', 1600],
+    'wall-balls': ['wall-balls.jpeg', 1200]
+  };
+  const interval = 4000;
+  const fade = 1050;
+  let index = exerciseKeys.indexOf('sandbag-lunges');
+  let current = $('img', stage);
+  let paused = reduced.matches;
+  let visible = true;
+  let zoom;
+  let incoming;
+  let ready;
+
+  function syncPlayback() {
+    const label = paused ? '写真の自動切り替えを再生' : '写真の自動切り替えを一時停止';
+    toggle.setAttribute('aria-label', label);
+    toggle.title = label;
+    toggle.classList.toggle('is-paused', paused);
+    const playing = !paused && visible && !document.hidden;
+    for (const animation of [zoom, incoming]) {
+      if (!animation || animation.playState === 'finished') continue;
+      if (playing) animation.play();
+      else animation.pause();
+    }
+    if (!playing) return;
+    if (!zoom) startSlide();
+    else if (ready && zoom.playState === 'finished') advance();
+  }
+
+  async function prepareNext() {
+    for (let attempt = 0; attempt < exercises.length - 1; attempt++) {
+      index = (index + 1) % exercises.length;
+      const item = exercises[index];
+      const next = new Image();
+      next.className = 'hero-photo';
+      next.dataset.exercise = item.key;
+      next.alt = item.subtitle;
+      next.fetchPriority = 'low';
+      const [filename, width] = originals[item.key];
+      const source = 'assets/hyrox-events/' + filename;
+      if (width > 840) {
+        next.sizes = '(max-width:740px) 840px, 100vw';
+        next.srcset = `${item.photo} 840w, ${source} ${width}w`;
+      }
+      next.src = source;
+      try {
+        await next.decode();
+      } catch {
+        continue;
+      }
+      ready = next;
+      if (zoom.playState === 'finished') syncPlayback();
+      return;
+    }
+    // If every other image fails, retain the available one without a dead control.
+    toggle.hidden = true;
+  }
+
+  function startSlide() {
+    zoom = current.animate(
+      [{ transform:'scale(1)' }, { transform:'scale(1.075)' }],
+      { duration:interval, easing:'ease-out', fill:'forwards' }
+    );
+    zoom.onfinish = syncPlayback;
+    prepareNext();
+  }
+
+  function advance() {
+    const previous = current;
+    current = ready;
+    ready = null;
+    stage.append(current);
+    incoming = current.animate([{opacity:0}, {opacity:1}], {duration:fade, easing:'ease-in-out'});
+    incoming.onfinish = () => previous.remove();
+    startSlide();
+  }
+
+  toggle.hidden = false;
+  toggle.onclick = () => { paused = !paused; syncPlayback(); };
+  reduced.addEventListener('change', () => { paused = reduced.matches; syncPlayback(); });
+  document.addEventListener('visibilitychange', syncPlayback);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    syncPlayback();
+  }, { rootMargin: '-72px 0px 0px' }).observe(stage);
+  syncPlayback();
+}
+setupRacePhotos();
+
 const descriptions = [
   'スキーのように、両手でハンドルを上から下へ引きます。',
   '重りを載せたそりを前へ押します。',
