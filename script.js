@@ -190,6 +190,7 @@ const STORES = [
   },
   {
     id: 'urayasu',
+    alternateLabel: '代替設備・要確認',
     pref: '千葉県',
     keywords: 'うらやす',
     name: '浦安千葉',
@@ -260,6 +261,7 @@ const STORES = [
   },
   {
     id: 'hamamatsu',
+    alternateLabel: '代替設備・要確認',
     pref: '静岡県',
     keywords: 'はままつ',
     "name": "浜松静岡",
@@ -729,7 +731,7 @@ function prepareStore(store) {
   primary.onclick = event => { event.preventDefault(); openEquipment(store); };
   const condition = el('p', 'conditions', store.conditions || 'スクール・イベント時は利用制限があります。利用時間や予約、追加料金は店舗へご確認ください。');
   condition.prepend(el('strong','','利用条件　'));
-  const slot = $('.store-condition-slot', card);
+  const slot = $('.store-condition-slot, .erg-info', card);
   const time = $('.store-links a[href*="/news/"]', card);
   if (time) { time.className = 'store-condition-link'; primary.before(time); }
   (slot || time || primary).before(describeEquipment(store), condition);
@@ -900,7 +902,7 @@ function openEquipment(store, fromTable = false) {
   }
   const info = $('#sheet-info');
   info.replaceChildren();
-  for (const entry of $$('.conditions, .store-state, .store-critical, .store-condition-link', card)) {
+  for (const entry of $$('.conditions, .erg-info, .store-state, .store-critical, .store-condition-link', card)) {
     info.append(entry.cloneNode(true));
   }
   const compare = el('button','compare','ほかの店舗と設備を比較');

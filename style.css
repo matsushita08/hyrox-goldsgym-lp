@@ -198,6 +198,10 @@ main > .stores#stores { background:var(--paper); padding-top:clamp(34px,4vw,60px
 .practice h4.pending svg { background:#e7e7ec }
 .conditions { color:#57575f; font-size:14px; line-height:1.7; margin:16px 0 }
 .conditions strong { color:var(--black) }
+.erg-info { font-size:14px; line-height:1.65; color:#4e4e54; margin:10px 0 14px }
+.erg-info a { display:inline-flex; align-items:center; gap:3px; color:var(--black); font-weight:600; text-decoration:underline; text-underline-offset:3px }
+.erg-info svg { width:14px; height:14px }
+.store-info .conditions:has(+ .erg-info) { margin-bottom:0 }
 .store-condition-link, .compare, .store-links a, .store-map-link, #monthly a, .about-copy a, .why a, #map-external-link {
   display:inline-flex; align-items:center; gap:5px; min-height:44px; font-size:14px; font-weight:600; text-decoration:underline; text-underline-offset:4px; text-decoration-color:#a5a5ab
 }
