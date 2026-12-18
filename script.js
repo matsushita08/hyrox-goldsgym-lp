@@ -303,6 +303,10 @@ const STORES = [
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const symbols = {
+  clock: '<circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2.5"/>',
+  sun: '<circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2M12 20.5v2M1.5 12h2M20.5 12h2M4.6 4.6 6 6m12 12 1.4 1.4M19.4 4.6 18 6M6 18l-1.4 1.4"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v5m10-5v5M3 10h18M8 15h2m4 0h2"/>',
+  ticket: '<path d="M2 5h20v4a3 3 0 0 0 0 6v4H2v-4a3 3 0 0 0 0-6V5Zm13 0v2m0 4v2m0 4v2"/>',
   search: '<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
   pin: '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>',
   weights: '<path d="m4 7 0 10M8 5v14M16 5v14M20 7v10M1 12h3m4 0h8m4 0h3"/>',
@@ -336,6 +340,19 @@ function el(tag, cls, text) {
   return node;
 }
 $$('[data-icon]').forEach(node => node.replaceWith(icon(node.dataset.icon)));
+
+const header = $('.site-header');
+function updateHeader() {
+  const show = window.scrollY > 32;
+  if (!show && header.classList.contains('is-visible')) {
+    setMenu(false);
+    if (header.contains(document.activeElement)) document.activeElement.blur();
+  }
+  header.classList.toggle('is-visible', show);
+}
+window.addEventListener('scroll', updateHeader, {passive:true});
+window.addEventListener('pageshow', updateHeader);
+updateHeader();
 
 const menu = $('.nav-toggle');
 const nav = $('.header-nav');
@@ -457,17 +474,85 @@ const prefs = new Set(STORES.map(store => store.pref));
 prefs.forEach(name => pref.add(new Option(name, name)));
 exercises.forEach(({subtitle, key}) => workout.add(new Option(subtitle, key)));
 
+// Store membership pages are the source for all prices (tax included).
+// Show a regular single-store plan where available, otherwise name the area plan.
+const full = (yen, note = '全営業時間') => ['フルタイム', yen, note];
+const kantoFull = ['フルタイム', 14300, '関東エリア会員', '全営業時間'];
+const day = (yen, days = '月〜土・祝', start = '開店') => ['デイタイム', yen, days, start + '〜18:00'];
+const weekend = yen => ['ウィークエンド', yen, '土・日・祝', '全営業時間'];
+const visitor = (yen, proof = '要身分証明書') => ['ビジター', yen, '1回5時間まで', proof];
+const harajukuDay = ['デイタイム', 12100, '新規の方限定', '月〜土 7:00〜18:00'];
+const regular = [full(11550), day(9900), weekend(8250), visitor(3080)];
+const membership = {
+  hamamatsucho: ['hamamatsucho-tokyo', [
+    full(11550), day(9900, '月〜土・祝', '7:00'),
+    ['BIZFIT', 12100, '月〜金・先着50名', '7:00〜10:00 / 18:00〜21:00'], visitor(3960)
+  ]],
+  ginza: ['ginza-tokyo', [
+    kantoFull, ['BIZFIT A', 14850, '平日・銀座2店舗', '7:00〜10:00 / 18:00〜21:00'],
+    ['BIZFIT B', 14850, '平日・銀座2店舗', '10:00〜13:00 / 22:00〜翌1:00'], visitor(3960)
+  ]],
+  'harajuku-tokyo': ['harajuku-tokyo', [
+    kantoFull, harajukuDay, ['BIZFIT A', 14850, '平日・先着50名', '7:00〜10:00 / 18:00〜21:00'], visitor(3960)
+  ]],
+  'harajuku-annex': ['harajuku-annex-tokyo', [
+    kantoFull, harajukuDay, ['BIZFIT A', 14850, '平日・先着50名', '7:00〜10:00 / 18:00〜21:00'], visitor(3960)
+  ]],
+  toyocho: ['toyocho-super-center', [full(11550), day(9900, '月〜土', '7:00'), weekend(8250), visitor(3080)]],
+  urayasu: ['urayasu-chiba', [full(11550), day(9900, '月〜土', '7:00'), weekend(8250), visitor(3080, '要現住所記載の身分証明書')]],
+  chiba: ['chiba-newtown', [full(10670), day(9350), weekend(8250), visitor(2750)]],
+  makuhari: ['makuhari-baypark-arena', [full(11550), day(9900, '月〜土'), weekend(8250), visitor(3080)]],
+  maebashi: ['maebashi-inter', [full(10450), day(8250), weekend(6820), visitor(2860)]],
+  saitama: ['saitama-super-arena', regular],
+  hamamatsu: ['hamamatsu-sizuoka', [
+    full(9900, '日曜21時〜月曜7時は休館'), day(8800, '月〜土', '7:00'), weekend(8250), visitor(2750)
+  ]],
+  kashihara: ['kashihara-nara', [
+    full(9900), day(8250, '月〜土・祝', '7:00'), ['ホリディ', 7700, '土・日・祝のみ'], visitor(2750)
+  ]],
+  hakata: ['commercial-mall-hakata', [full(10670), day(8800, '月〜土・祝', '7:00'), weekend(7700), visitor(2860)]],
+  tsudanuma: ['tsudanuma-chiba', [full(11550), day(9900, '月〜土'), weekend(8250), visitor(3080)]],
+  minamifunabashi: ['minamifunabashi-chiba', regular],
+  totsuka: ['totsuka-kanagawa', [full(11660), day(9900), weekend(8250), visitor(3080)]]
+};
+
 function showStore(id) {
-  const {card, name} = storeById(id);
+  const {name} = storeById(id);
+  const [slug, plans] = membership[id];
   $('#pricing-store-select').value = id;
-  const price = card.dataset.monthly;
-  const summary = el('p', '', price ? 'フルタイム　' : '最新の月会費は公式サイトでご確認ください。');
-  if (price) summary.append(el('strong', '', '月額' + price + '円（税込）'));
-  const link = $('.store-links a[href*="/shop/"]:not([href*="/news/"])', card).cloneNode(false);
-  link.textContent = name + 'の公式料金・入会条件を見る';
+  // Three membership pages state a monthly unit alongside a five-hour visitor pass.
+  const checkUnit = ['ginza', 'hamamatsu', 'kashihara'].includes(id);
+  const list = el('ul', 'plans');
+  list.setAttribute('aria-label', name + 'の通常施設利用料金（税込）');
+  for (const [label, yen, ...conditions] of plans) {
+    const item = el('li', 'plan');
+    const isVisit = label === 'ビジター';
+    const symbol = isVisit ? 'ticket' : label === 'フルタイム' ? 'clock' :
+      label === 'ウィークエンド' || label === 'ホリディ' ? 'calendar' : 'sun';
+    const price = el('p', 'plan-price');
+    const unit = isVisit ? (checkUnit ? '円' : '円 / 回') : '円 / 月';
+    price.append(el('strong', '', yen.toLocaleString('ja-JP')), unit);
+    const note = el('p','plan-note');
+    for (const line of conditions) {
+      if (line.includes(' / ')) {
+        for (const times of line.split(' / ')) note.append(el('span', 'hours', times));
+      } else note.append(el('span', '', line));
+    }
+    item.append(icon(symbol), el('h3','',label), price, note);
+    list.append(item);
+  }
+  const link = el('a', '', name + 'の公式料金・入会条件を見る');
+  link.href = 'https://www.goldsgym.jp/shop/' + slug + '/membership/';
+  link.target = '_blank';
+  link.rel = 'noopener';
   link.append(icon('external'));
-  $('#monthly').replaceChildren(summary, link);
+  $('#monthly').replaceChildren(list);
+  if (checkUnit) {
+    $('#monthly').append(el('p', 'pricing-caution', 'ビジター料金は公式ページで月額と1回利用の記載が混在しています。料金の単位は店舗にご確認ください。'));
+  }
+  $('#monthly').append(link);
 }
+
 function updateSaved() {
   const count = $('b', savedToggle);
   count.textContent = saved.size;
@@ -708,7 +793,15 @@ function openEquipment(store, fromTable = false) {
     $('#equipment-area-status').scrollIntoView({block:'start'});
     $('.table-store', store.row).focus({preventScroll:true});
   };
-  info.append(compare);
+  const fees = el('button','compare','通常ジムの料金を見る');
+  fees.append(icon('right'));
+  fees.onclick = () => {
+    sheet.close();
+    showStore(id);
+    $('#pricing').scrollIntoView();
+    $('#pricing h2').focus({preventScroll:true});
+  };
+  info.append(compare, fees);
   const contact = $('.contact-options', card).cloneNode(true);
   const phone = $('.store-phone', contact);
   phone.replaceChildren(icon('phone'), 'HYROXの利用を相談', el('span','',store.phone));

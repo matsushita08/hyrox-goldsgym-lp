@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GOLD'S GYM ハイロックストレーニングクラブ | 対応店舗公式ページ</title>
   <meta name="description" content="GOLD'S GYMのハイロックストレーニングクラブ（HYROX TRAINING CLUB）の対応店舗、種目ルール、設備比較、体験予約をまとめた公式ページです。">
-  <link rel="stylesheet" href="style.css?v=guide-2">
+  <link rel="preload" as="font" href="assets/fonts/hero-latin.ttf" type="font/ttf" crossorigin>
+  <link rel="preload" as="font" href="assets/fonts/hero-jp.ttf" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css?v=approved-hero">
   <link rel="icon" href="assets/images/golds-gym-official-symbol.svg">
   <meta name="theme-color" content="#0b0b0c">
 </head>
@@ -33,15 +35,21 @@
 
   <main id="main-content" tabindex="-1">
   <section class="hero">
-    <img class="hero-photo" src="assets/hyrox-events/farmers-carry.jpeg" srcset="assets/mobile/farmers-carry.webp 840w, assets/hyrox-events/farmers-carry.jpeg 1600w" sizes="(max-width: 740px) 100vw, 70vw" alt="ケトルベルを両手に持ち、ファーマーズキャリーに挑む選手" fetchpriority="high" width="1600" height="1067">
+    <img class="hero-photo" src="assets/hyrox-events/sandbag-lunges.jpeg"
+         srcset="assets/mobile/sandbag-lunges.webp 840w, assets/hyrox-events/sandbag-lunges.jpeg 1600w"
+         sizes="(max-width: 740px) 820px, 100vw" width="1600" height="1067" fetchpriority="high"
+         alt="HYROXの大会でサンドバッグを肩に担いでランジをする選手たち">
     <div class="container hero-content">
-      <h1>HYROX<span>トレーニングを始めよう。</span></h1>
-      <p class="intro">HYROXは、1kmランとワークアウトを<br>交互に8回行うレースです。</p>
+      <h1>
+        <span class="hero-name">HYROX</span> <span class="hero-training">トレーニングを</span><span class="hero-start">始めるなら</span>
+        <img class="hero-wordmark" src="assets/images/golds-gym-official-wordmark.png" width="2082" height="131" alt="GOLD'S GYM">
+      </h1>
+      <p class="intro">HYROXは、ランニングと8種目の<wbr>ワークアウトを組み合わせたレースです。</p>
+      <p class="hero-guide">初めての方も、まずは<wbr>店舗と利用条件をご確認ください。</p>
       <div class="hero-actions">
         <a href="#stores" class="finder-link primary"><i data-icon="pin"></i>近くの店舗を探す</a>
-        <button class="watch"><i data-icon="play"></i>動画で見る</button>
+        <a href="#equipment" class="hero-compare">設備を比較する</a>
       </div>
-      <button class="hero-exercise" onclick="openRuleModal('farmers-carry')" aria-label="写真の種目、ファーマーズキャリーについて見る">ファーマーズキャリー<i data-icon="plus"></i></button>
     </div>
   </section>
 
@@ -76,7 +84,7 @@
         <i data-icon="search"></i><h3></h3><p></p><button class="dark" data-store-reset>すべての店舗を見る</button>
       </div>
       <div class="stores-grid" id="store-scroll-track" role="region" aria-label="店舗一覧">
-        <div class="store-card store-order-toyocho" data-area="tokyo" data-store-id="toyocho" data-monthly="11,550">
+        <div class="store-card store-order-toyocho" data-area="tokyo" data-store-id="toyocho">
           <img class="store-img" src="assets/mobile/toyocho.webp" alt="ゴールドジム東陽町スーパーセンター HYROXエリア" loading="lazy">
           <div class="store-info">
             <h3><img class="store-brand-logo" src="assets/images/golds-gym-official-symbol.svg" alt="GOLD'S GYM" width="44" height="44"><span>東陽町スーパーセンター</span></h3>
@@ -95,7 +103,7 @@
           </div>
         </div>
 
-        <div class="store-card store-order-urayasu" data-area="kanto" data-store-id="urayasu" data-monthly="11,550">
+        <div class="store-card store-order-urayasu" data-area="kanto" data-store-id="urayasu">
           <img class="store-img" src="assets/mobile/urayasu.webp" alt="ゴールドジム浦安千葉 HYROXエリア" loading="lazy">
           <div class="store-info">
             <h3><img class="store-brand-logo" src="assets/images/golds-gym-official-symbol.svg" alt="GOLD'S GYM" width="44" height="44"><span>浦安千葉</span></h3>
@@ -114,7 +122,7 @@
           </div>
         </div>
 
-        <div class="store-card store-order-chiba" data-area="kanto" data-store-id="chiba" data-monthly="10,670">
+        <div class="store-card store-order-chiba" data-area="kanto" data-store-id="chiba">
           <img loading="lazy" class="store-img store-img--chiba-newtown" src="assets/mobile/chiba-newtown.webp" alt="ゴールドジム千葉ニュータウン HYROXエリア">
           <div class="store-info">
             <h3><img class="store-brand-logo" src="assets/images/golds-gym-official-symbol.svg" alt="GOLD'S GYM" width="44" height="44"><span>千葉ニュータウン</span></h3>
@@ -133,7 +141,7 @@
           </div>
         </div>
 
-        <div class="store-card store-order-makuhari" data-area="kanto" data-store-id="makuhari" data-monthly="11,550">
+        <div class="store-card store-order-makuhari" data-area="kanto" data-store-id="makuhari">
           <img class="store-img" src="assets/mobile/makuhari-20261028.webp" alt="ゴールドジム 幕張ベイパークアリーナ HYROXトレーニングエリア" width="1300" height="975" loading="lazy">
           <div class="store-info">
             <h3><img class="store-brand-logo" src="assets/images/golds-gym-official-symbol.svg" alt="GOLD'S GYM" width="44" height="44"><span>幕張<br>ベイパークアリーナ</span></h3>
@@ -152,7 +160,7 @@
           </div>
         </div>
 
-        <div class="store-card store-order-hamamatsucho" data-area="tokyo" data-store-id="hamamatsucho" data-monthly="11,550">
+        <div class="store-card store-order-hamamatsucho" data-area="tokyo" data-store-id="hamamatsucho">
           <img class="store-img" src="assets/mobile/hamamatsucho-tokyo.webp" alt="ゴールドジム浜松町東京 HYROXエリア" loading="lazy">
           <div class="store-info">
             <h3><img class="store-brand-logo" src="assets/images/golds-gym-official-symbol.svg" alt="GOLD'S GYM" width="44" height="44"><span>浜松町東京</span></h3>
@@ -171,7 +179,7 @@
           </div>
         </div>
 
-        <div class="store-card store-order-ginza" data-area="tokyo" data-store-id="ginza" data-monthly="14,300">
+        <div class="store-card store-order-ginza" data-area="tokyo" data-store-id="ginza">
           <img class="store-img" src="assets/mobile/ginza-tokyo.webp" alt="ゴールドジム銀座東京 HYROXトレーニング器具" loading="lazy">
           <div class="store-info">
             <h3><img class="store-brand-logo" src="assets/images/golds-gym-official-symbol.svg" alt="GOLD'S GYM" width="44" height="44"><span>銀座東京</span></h3>
@@ -209,7 +217,7 @@
           </div>
         </div>
 
-        <div class="store-card store-order-harajuku-annex" data-area="tokyo" data-store-id="harajuku-annex" data-monthly="14,300">
+        <div class="store-card store-order-harajuku-annex" data-area="tokyo" data-store-id="harajuku-annex">
           <img class="store-img" src="assets/mobile/harajuku-annex.webp" alt="ゴールドジム原宿ANNEX HYROXトレーニングスペース" loading="lazy">
           <div class="store-info">
             <h3><img class="store-brand-logo" src="assets/images/golds-gym-official-symbol.svg" alt="GOLD'S GYM" width="44" height="44"><span>原宿ANNEX</span></h3>
@@ -247,7 +255,7 @@
           </div>
         </div>
 
-        <div class="store-card store-order-saitama" data-area="kanto" data-store-id="saitama" data-monthly="11,550">
+        <div class="store-card store-order-saitama" data-area="kanto" data-store-id="saitama">
           <img loading="lazy" class="store-img store-img--saitama" src="assets/mobile/saitama-super-arena.webp" alt="ゴールドジムさいたまスーパーアリーナ HYROXエリア">
           <div class="store-info">
             <h3><img class="store-brand-logo" src="assets/images/golds-gym-official-symbol.svg" alt="GOLD'S GYM" width="44" height="44"><span>さいたまスーパー<br>アリーナ</span></h3>
@@ -266,7 +274,7 @@
           </div>
         </div>
 
-        <div class="store-card store-order-hamamatsu" data-area="tokai" data-store-id="hamamatsu" data-monthly="9,900">
+        <div class="store-card store-order-hamamatsu" data-area="tokai" data-store-id="hamamatsu">
           <img class="store-img" src="assets/mobile/hamamatsu-20261025.webp" alt="ゴールドジム浜松静岡 HYROXトレーニングエリア" width="1300" height="975" loading="lazy">
           <div class="store-info">
             <h3><img class="store-brand-logo" src="assets/images/golds-gym-official-symbol.svg" alt="GOLD'S GYM" width="44" height="44"><span>浜松静岡</span></h3>
@@ -286,7 +294,7 @@
           </div>
         </div>
 
-        <div class="store-card store-order-kashihara" data-area="kansai" data-store-id="kashihara" data-monthly="9,900">
+        <div class="store-card store-order-kashihara" data-area="kansai" data-store-id="kashihara">
           <img class="store-img" src="assets/mobile/kashihara-nara.webp" alt="ゴールドジム橿原奈良 HYROXトレーニングエリア" loading="lazy">
           <div class="store-info">
             <h3><img class="store-brand-logo" src="assets/images/golds-gym-official-symbol.svg" alt="GOLD'S GYM" width="44" height="44"><span>橿原奈良</span></h3>
@@ -305,7 +313,7 @@
           </div>
         </div>
 
-        <div class="store-card store-order-hakata" data-area="kyushu" data-store-id="hakata" data-monthly="10,670">
+        <div class="store-card store-order-hakata" data-area="kyushu" data-store-id="hakata">
           <img class="store-img" src="assets/mobile/hakata-20261026.webp" alt="ゴールドジム コマーシャルモール博多 HYROXトレーニングエリア" width="1300" height="975" loading="lazy">
           <div class="store-info">
             <h3><img class="store-brand-logo" src="assets/images/golds-gym-official-symbol.svg" alt="GOLD'S GYM" width="44" height="44"><span>コマーシャルモール<br>博多</span></h3>
@@ -325,7 +333,7 @@
           </div>
         </div>
 
-        <div class="store-card store-order-minamifunabashi" data-area="kanto" data-store-id="minamifunabashi" data-monthly="11,550">
+        <div class="store-card store-order-minamifunabashi" data-area="kanto" data-store-id="minamifunabashi">
           <img class="store-img" src="assets/mobile/minamifunabashi-20261109.webp" alt="ゴールドジム南船橋千葉のHYROXトレーニング設備" width="1536" height="1152" loading="lazy">
           <div class="store-info">
             <h3><img class="store-brand-logo" src="assets/images/golds-gym-official-symbol.svg" alt="GOLD'S GYM" width="44" height="44"><span>南船橋千葉</span></h3>
@@ -343,7 +351,7 @@
         </div>
 
 
-        <div class="store-card store-order-tsudanuma" data-area="kanto" data-store-id="tsudanuma" data-monthly="11,550">
+        <div class="store-card store-order-tsudanuma" data-area="kanto" data-store-id="tsudanuma">
           <img class="store-img" src="assets/mobile/tsudanuma-20261109.webp" alt="ゴールドジム津田沼千葉 HYROXトレーニング設備" width="1600" height="1344" loading="lazy">
           <div class="store-info">
             <h3><img class="store-brand-logo" src="assets/images/golds-gym-official-symbol.svg" alt="GOLD'S GYM" width="44" height="44"><span>津田沼千葉</span></h3>
@@ -357,7 +365,7 @@
             </div></details>
           </div>
         </div>
-        <div class="store-card store-order-totsuka" data-area="kanto" data-store-id="totsuka" data-monthly="11,660">
+        <div class="store-card store-order-totsuka" data-area="kanto" data-store-id="totsuka">
           <img class="store-img" src="assets/mobile/totsuka-turf-20261110.webp" alt="ゴールドジム戸塚神奈川 HYROXターフ・トレーニング器具" loading="lazy">
 
           <div class="store-info">
@@ -823,9 +831,9 @@
   <!-- PRICING -->
   <section class="pricing" id="pricing">
     <div class="container">
-      <h2 class="section-title">通常ジムの月会費</h2>
-      <p class="pricing-lead">体験料金やHYROXの追加料金は店舗へお問い合わせください。</p>
-      <select class="pricing-select" aria-label="月会費を確認する店舗" id="pricing-store-select" onchange="showStore(this.value)">
+      <h2 class="section-title" tabindex="-1">通常ジムの利用料金</h2>
+      <p class="pricing-lead"><span>月会費とビジター料金は税込です。</span><span>体験料金やHYROXの追加料金は</span><span>店舗にご確認ください。</span></p>
+      <select class="pricing-select" aria-label="利用料金を確認する店舗" id="pricing-store-select" onchange="showStore(this.value)">
         <option value="hamamatsucho">浜松町東京</option>
         <option value="ginza">銀座東京</option>
         <option value="harajuku-tokyo">原宿東京</option>
@@ -833,7 +841,7 @@
         <option value="toyocho">東陽町スーパーセンター</option>
         <option value="urayasu">浦安千葉</option>
         <option value="chiba">千葉ニュータウン</option>
-        <option value="makuhari">幕張ベイパーク</option>
+        <option value="makuhari">幕張ベイパークアリーナ</option>
         <option value="maebashi">前橋インター</option>
         <option value="saitama">さいたまスーパーアリーナ</option>
         <option value="hamamatsu">浜松静岡</option>
@@ -844,7 +852,7 @@
         <option value="totsuka">戸塚神奈川</option>
       </select>
 
-      <div id="monthly"></div>
+      <div id="monthly" aria-live="polite" aria-atomic="true"></div>
     </div>
   </section>
 
@@ -967,6 +975,6 @@
     </div>
   </dialog>
 
-  <script src="script.js?v=guide-2"></script>
+  <script src="script.js?v=approved-hero"></script>
 </body>
 </html>
