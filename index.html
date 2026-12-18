@@ -5,368 +5,403 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GOLD'S GYM ハイロックストレーニングクラブ | 対応店舗公式ページ</title>
   <meta name="description" content="GOLD'S GYMのハイロックストレーニングクラブ（HYROX TRAINING CLUB）の対応店舗、種目ルール、設備比較、体験予約をまとめた公式ページです。">
-  <link rel="stylesheet" href="style.css?v=store-finder">
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=guide-2">
+  <link rel="icon" href="assets/images/golds-gym-official-symbol.svg">
+  <meta name="theme-color" content="#0b0b0c">
 </head>
 <body>
   <a class="skip-link" href="#main-content">本文へ移動</a>
-
-  <!-- HEADER -->
   <header class="site-header" id="site-header">
-    <div class="header-inner">
-      <a href="#" class="header-logo">
-        <img src="assets/images/golds-gym-official-wordmark.png" alt="GOLD'S GYM" class="header-logo-img">
+    <div class="container header-inner">
+      <a href="#main-content" class="header-logo" aria-label="GOLD'S GYM × HYROX トップ">
+        <img src="assets/images/golds-gym-official-wordmark.png" alt="GOLD'S GYM" width="170" height="11">
+        <span aria-hidden="true">×</span>
+        <img src="assets/images/hyrox-logo.png" alt="HYROX" width="86" height="18">
       </a>
-      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="header-navigation">メニュー</button>
       <nav class="header-nav" id="header-navigation" aria-label="メインナビゲーション">
-        <a href="#about" onclick="smoothTo('about');return false;">HYROXとは</a>
-        <a href="#race-flow" onclick="smoothTo('race-flow');return false;">種目</a>
-        <a href="#stores" onclick="smoothTo('stores');return false;">店舗</a>
-        <a href="#equipment" onclick="smoothTo('equipment');return false;">設備比較</a>
-        <a href="#pricing" onclick="smoothTo('pricing');return false;">料金</a>
-        <a href="#faq" onclick="smoothTo('faq');return false;">FAQ</a>
+        <a href="#stores">店舗を探す</a>
+        <a href="#about">HYROXとは</a>
+        <a href="#race-flow">種目ガイド</a>
+        <a href="#equipment">設備比較</a>
+        <a href="#pricing">料金</a>
+        <a href="#faq">よくある質問</a>
       </nav>
-      <a href="#stores" class="header-cta" onclick="smoothTo('stores');return false;">店舗を探す</a>
+      <button class="saved-toggle" aria-label="保存した店舗" aria-pressed="false"><i data-icon="bookmark"></i><span>保存済み</span><b hidden></b></button>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="header-navigation" aria-label="メニュー"><i data-icon="menu"></i></button>
     </div>
   </header>
 
   <main id="main-content" tabindex="-1">
-  <!-- HERO -->
   <section class="hero">
-    <img class="hero-photo" src="assets/hyrox-events/farmers-carry.jpeg" alt="両手に重りを持って進むファーマーズキャリー" fetchpriority="high">
-    <div class="hero-overlay"></div>
-    <div class="hero-content">
-      <p class="club">GOLD’S GYM TRAINING CLUB</p>
-      <h1>HYROX<span>トレーニングを始めよう</span></h1>
+    <img class="hero-photo" src="assets/hyrox-events/farmers-carry.jpeg" srcset="assets/mobile/farmers-carry.webp 840w, assets/hyrox-events/farmers-carry.jpeg 1600w" sizes="(max-width: 740px) 100vw, 70vw" alt="ケトルベルを両手に持ち、ファーマーズキャリーに挑む選手" fetchpriority="high" width="1600" height="1067">
+    <div class="container hero-content">
+      <h1>HYROX<span>トレーニングを始めよう。</span></h1>
       <p class="intro">HYROXは、1kmランとワークアウトを<br>交互に8回行うレースです。</p>
-      <a href="#stores" class="finder-link">近くの店舗を探す <span aria-hidden="true">↓</span></a>
+      <div class="hero-actions">
+        <a href="#stores" class="finder-link primary"><i data-icon="pin"></i>近くの店舗を探す</a>
+        <button class="watch"><i data-icon="play"></i>動画で見る</button>
+      </div>
+      <button class="hero-exercise" onclick="openRuleModal('farmers-carry')" aria-label="写真の種目、ファーマーズキャリーについて見る">ファーマーズキャリー<i data-icon="plus"></i></button>
     </div>
   </section>
 
-  <!-- STORES -->
   <section class="stores" id="stores">
     <div class="container">
-      <div class="finder-heading"><h2>店舗を探す</h2><span id="store-count-badge">対応16店舗</span></div>
-      <label class="search-box">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-        <input type="search" id="store-query" aria-label="店舗名・駅名で検索" placeholder="店舗名・駅名で検索（例：南船橋）">
-      </label>
-      <div class="store-filter-tabs" aria-label="対応店舗のエリア絞り込み">
-        <button type="button" class="store-filter-btn active" data-area-filter="all">すべて</button>
-        <button type="button" class="store-filter-btn" data-area-filter="tokyo">東京</button>
-        <button type="button" class="store-filter-btn" data-area-filter="kanto">関東（東京以外）</button>
-        <button type="button" class="store-filter-btn" data-area-filter="tokai">東海</button>
-        <button type="button" class="store-filter-btn" data-area-filter="kansai">関西</button>
-        <button type="button" class="store-filter-btn" data-area-filter="kyushu">九州</button>
+      <div class="finder-heading">
+        <h2>店舗を探す</h2>
+        <div class="view-switch" role="group" aria-label="店舗の表示方法">
+          <button type="button" aria-pressed="true" data-view="list"><i data-icon="list"></i>一覧</button>
+          <button type="button" aria-pressed="false" data-view="map"><i data-icon="map"></i>地図</button>
+        </div>
       </div>
-      <div class="store-filter-feedback"><p id="store-results" role="status" aria-live="polite">すべて：対応16店舗</p><button type="button" id="store-filter-reset" hidden>条件をクリア</button></div>
-      <div class="store-empty" id="store-empty" hidden><p>該当する店舗がありません。店舗名や駅名を変えてみてください。</p><button type="button" data-store-reset>すべての店舗を見る</button></div>
-      <div class="store-scroll-controls"><p id="store-scroll-help">横にスクロールして店舗を比較</p><div class="store-scroll-actions"><button type="button" id="store-scroll-prev" aria-label="前の店舗を表示" aria-controls="store-scroll-track">←</button><span id="store-scroll-position" aria-label="店舗カードの表示位置" role="status" aria-live="polite"></span><button type="button" id="store-scroll-next" aria-label="次の店舗を表示" aria-controls="store-scroll-track">→</button></div></div>
-      <div class="stores-grid" id="store-scroll-track" tabindex="0" role="region" aria-label="店舗一覧（横スクロール）" aria-describedby="store-scroll-help">
-
+      <div class="search-controls" role="search" aria-label="店舗の絞り込み">
+        <label class="search-box">
+          <i data-icon="search"></i>
+          <input type="search" id="store-query" aria-label="店舗名・駅名で検索" placeholder="店舗名・駅名で検索" enterkeyhint="search" autocomplete="off">
+        </label>
+        <label class="picker"><i data-icon="pin"></i>
+          <select id="prefecture" aria-label="都道府県"><option value="">都道府県</option></select>
+          <i data-icon="down"></i>
+        </label>
+        <label class="picker"><i data-icon="weights"></i>
+          <select id="workout" aria-label="練習したい種目"><option value="">種目で絞る</option></select>
+          <i data-icon="down"></i>
+        </label>
+      </div>
+      <div class="results-bar">
+        <p id="store-results" role="status" aria-live="polite"></p>
+        <button id="store-filter-reset" hidden>すべてクリア<i data-icon="close"></i></button>
+      </div>
+      <div class="store-empty" id="store-empty" hidden>
+        <i data-icon="search"></i><h3></h3><p></p><button class="dark" data-store-reset>すべての店舗を見る</button>
+      </div>
+      <div class="stores-grid" id="store-scroll-track" role="region" aria-label="店舗一覧">
         <div class="store-card store-order-toyocho" data-area="tokyo" data-store-id="toyocho" data-monthly="11,550">
-          <img class="store-img" src="assets/store-photos/toyocho.png" alt="ゴールドジム東陽町スーパーセンター HYROXエリア">
+          <img class="store-img" src="assets/mobile/toyocho.webp" alt="ゴールドジム東陽町スーパーセンター HYROXエリア" loading="lazy">
           <div class="store-info">
             <h3><img class="store-brand-logo" src="assets/images/golds-gym-official-symbol.svg" alt="GOLD'S GYM" width="44" height="44"><span>東陽町スーパーセンター</span></h3>
             <p class="store-nearest">東京メトロ東西線 東陽町駅</p>
             <div class="store-condition-slot"><a href="https://script.google.com/a/macros/goldsgym.jp/s/AKfycbxdspVhT0ScCuyCSePr3S8Gsgm5taxiYnvJW-n-ceKxrAFMfJclZu4WjZEjByka3Z6y/exec" target="_blank" rel="noopener" class="store-condition-link"><svg class="store-condition-clock" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.5V8l2.5 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>利用可能時間を確認 <span aria-hidden="true">↗</span></a></div>
-            <a class="store-primary" href="#equipment" data-equipment-store="toyocho">設備・利用条件を見る <span aria-hidden="true">→</span></a>
+            <a class="store-primary" href="#equipment" data-equipment-store="toyocho">設備・利用条件を見る<i data-icon="right"></i></a>
             <details class="store-details">
               <summary>アクセス・店舗情報・入会</summary>
               <div class="store-detail-body">
                 <a class="store-phone" href="tel:0366602323">TEL 03-6660-2323</a>
                 <a class="store-map-link" href="#access-map" onclick="openStoreMap('toyocho');return false;"><svg class="gmap-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#EA4335"/><circle cx="12" cy="9" r="2.5" fill="#fff"/></svg>Googleマップ</a>
                 <p class="store-addr">東京メトロ東西線 東陽町駅</p>
-                <div class="store-links"><a href="https://www.goldsgym.jp/shop/71221/" target="_blank" rel="noopener" class="store-btn">ホームページ</a><a href="https://www.goldsgym-membership.jp/nyukai/entries/entry?CLUB_CD=000060" target="_blank" rel="noopener" class="store-btn">入会予約</a><a href="https://www.goldsgym-membership.jp/kengaku/visits/entry?CLUB_CD=000060&amp;MODE=2" target="_blank" rel="noopener" class="store-btn store-btn--gold">ジム体験を予約<span>（HYROXの利用は店舗に確認）</span></a></div>
+                <div class="store-links"><a href="https://www.goldsgym.jp/shop/71221/" target="_blank" rel="noopener" class="store-btn">店舗公式サイト</a><a href="https://www.goldsgym-membership.jp/nyukai/entries/entry?CLUB_CD=000060" target="_blank" rel="noopener" class="store-btn">入会予約</a><a href="https://www.goldsgym-membership.jp/kengaku/visits/entry?CLUB_CD=000060&amp;MODE=2" target="_blank" rel="noopener" class="store-btn store-btn--gold">ジム体験を予約<span>（HYROXの利用は店舗に確認）</span></a></div>
               </div>
             </details>
           </div>
         </div>
 
         <div class="store-card store-order-urayasu" data-area="kanto" data-store-id="urayasu" data-monthly="11,550">
-          <img class="store-img" src="assets/store-photos/urayasu.png" alt="ゴールドジム浦安千葉 HYROXエリア">
+          <img class="store-img" src="assets/mobile/urayasu.webp" alt="ゴールドジム浦安千葉 HYROXエリア" loading="lazy">
           <div class="store-info">
             <h3><img class="store-brand-logo" src="assets/images/golds-gym-official-symbol.svg" alt="GOLD'S GYM" width="44" height="44"><span>浦安千葉</span></h3>
             <p class="store-nearest">東京メトロ東西線 浦安駅 徒歩1分</p>
             <div class="store-condition-slot"><a href="https://script.google.com/a/macros/goldsgym.jp/s/AKfycbxdspVhT0ScCuyCSePr3S8Gsgm5taxiYnvJW-n-ceKxrAFMfJclZu4WjZEjByka3Z6y/exec" target="_blank" rel="noopener" class="store-condition-link"><svg class="store-condition-clock" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.5V8l2.5 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>利用可能時間を確認 <span aria-hidden="true">↗</span></a></div>
-            <a class="store-primary" href="#equipment" data-equipment-store="urayasu">設備・利用条件を見る <span aria-hidden="true">→</span></a>
+            <a class="store-primary" href="#equipment" data-equipment-store="urayasu">設備・利用条件を見る<i data-icon="right"></i></a>
             <details class="store-details">
               <summary>アクセス・店舗情報・入会</summary>
               <div class="store-detail-body">
                 <a class="store-phone" href="tel:0473042828">TEL 047-304-2828</a>
                 <a class="store-map-link" href="#access-map" onclick="openStoreMap('urayasu');return false;"><svg class="gmap-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#EA4335"/><circle cx="12" cy="9" r="2.5" fill="#fff"/></svg>Googleマップ</a>
                 <p class="store-addr">東京メトロ東西線 浦安駅 徒歩1分</p>
-                <div class="store-links"><a href="https://www.goldsgym.jp/shop/12160/" target="_blank" rel="noopener" class="store-btn">ホームページ</a><a href="https://www.goldsgym-membership.jp/nyukai/entries/entry?CLUB_CD=000037" target="_blank" rel="noopener" class="store-btn">入会予約</a><a href="https://www.goldsgym-membership.jp/kengaku/visits/entry?CLUB_CD=000037&amp;MODE=2" target="_blank" rel="noopener" class="store-btn store-btn--gold">ジム体験を予約<span>（HYROXの利用は店舗に確認）</span></a></div>
+                <div class="store-links"><a href="https://www.goldsgym.jp/shop/12160/" target="_blank" rel="noopener" class="store-btn">店舗公式サイト</a><a href="https://www.goldsgym-membership.jp/nyukai/entries/entry?CLUB_CD=000037" target="_blank" rel="noopener" class="store-btn">入会予約</a><a href="https://www.goldsgym-membership.jp/kengaku/visits/entry?CLUB_CD=000037&amp;MODE=2" target="_blank" rel="noopener" class="store-btn store-btn--gold">ジム体験を予約<span>（HYROXの利用は店舗に確認）</span></a></div>
               </div>
             </details>
           </div>
         </div>
 
         <div class="store-card store-order-chiba" data-area="kanto" data-store-id="chiba" data-monthly="10,670">
-          <img class="store-img store-img--chiba-newtown" src="assets/store-photos/chiba-newtown.png" alt="ゴールドジム千葉ニュータウン HYROXエリア">
+          <img loading="lazy" class="store-img store-img--chiba-newtown" src="assets/mobile/chiba-newtown.webp" alt="ゴールドジム千葉ニュータウン HYROXエリア">
           <div class="store-info">
             <h3><img class="store-brand-logo" src="assets/images/golds-gym-official-symbol.svg" alt="GOLD'S GYM" width="44" height="44"><span>千葉ニュータウン</span></h3>
             <p class="store-nearest">北総線 千葉ニュータウン中央駅 南口 徒歩1分</p>
             <div class="store-condition-slot"><button type="button" class="store-condition-link" data-store-condition="chiba" aria-haspopup="dialog" aria-controls="store-condition-dialog"><svg class="store-condition-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.5"/><path d="M8 7v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="4.5" r=".8" fill="currentColor"/></svg>設備の利用条件を確認 <span aria-hidden="true">›</span></button></div>
-            <a class="store-primary" href="#equipment" data-equipment-store="chiba">設備・利用条件を見る <span aria-hidden="true">→</span></a>
+            <a class="store-primary" href="#equipment" data-equipment-store="chiba">設備・利用条件を見る<i data-icon="right"></i></a>
             <details class="store-details">
               <summary>アクセス・店舗情報・入会</summary>
               <div class="store-detail-body">
                 <a class="store-phone" href="tel:0476471919">TEL 0476-47-1919</a>
                 <a class="store-map-link" href="#access-map" onclick="openStoreMap('chiba');return false;"><svg class="gmap-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#EA4335"/><circle cx="12" cy="9" r="2.5" fill="#fff"/></svg>Googleマップ</a>
                 <p class="store-addr">北総線 千葉ニュータウン中央駅 南口 徒歩1分</p>
-                <div class="store-links"><a href="https://www.goldsgym.jp/shop/chiba-newtown/" target="_blank" rel="noopener" class="store-btn">ホームページ</a><a href="https://www.goldsgym-membership.jp/nyukai/entries/entry?CLUB_CD=000065" target="_blank" rel="noopener" class="store-btn">入会予約</a><a href="https://www.goldsgym-membership.jp/kengaku/visits/entry?CLUB_CD=000065&amp;MODE=2" target="_blank" rel="noopener" class="store-btn store-btn--gold">ジム体験を予約<span>（HYROXの利用は店舗に確認）</span></a></div>
+                <div class="store-links"><a href="https://www.goldsgym.jp/shop/chiba-newtown/" target="_blank" rel="noopener" class="store-btn">店舗公式サイト</a><a href="https://www.goldsgym-membership.jp/nyukai/entries/entry?CLUB_CD=000065" target="_blank" rel="noopener" class="store-btn">入会予約</a><a href="https://www.goldsgym-membership.jp/kengaku/visits/entry?CLUB_CD=000065&amp;MODE=2" target="_blank" rel="noopener" class="store-btn store-btn--gold">ジム体験を予約<span>（HYROXの利用は店舗に確認）</span></a></div>
               </div>
             </details>
           </div>
         </div>
 
         <div class="store-card store-order-makuhari" data-area="kanto" data-store-id="makuhari" data-monthly="11,550">
-          <img class="store-img" src="store-updates/makuhari-20261028.jpg" alt="ゴールドジム 幕張ベイパークアリーナ HYROXトレーニングエリア" width="1300" height="975" loading="lazy">
+          <img class="store-img" src="assets/mobile/makuhari-20261028.webp" alt="ゴールドジム 幕張ベイパークアリーナ HYROXトレーニングエリア" width="1300" height="975" loading="lazy">
           <div class="store-info">
             <h3><img class="store-brand-logo" src="assets/images/golds-gym-official-symbol.svg" alt="GOLD'S GYM" width="44" height="44"><span>幕張<br>ベイパークアリーナ</span></h3>
             <p class="store-nearest">JR京葉線 海浜幕張駅 北口 徒歩13分<br>バス「ZOZOPARK」停留所 徒歩3分</p>
-            
-            <a class="store-primary" href="#equipment" data-equipment-store="makuhari">設備・利用条件を見る <span aria-hidden="true">→</span></a>
+
+            <a class="store-primary" href="#equipment" data-equipment-store="makuhari">設備・利用条件を見る<i data-icon="right"></i></a>
             <details class="store-details">
               <summary>アクセス・店舗情報・入会</summary>
               <div class="store-detail-body">
                 <a class="store-phone" href="tel:0432961616">TEL 043-296-1616</a>
                 <a class="store-map-link" href="#access-map" onclick="openStoreMap('makuhari');return false;"><svg class="gmap-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#EA4335"/><circle cx="12" cy="9" r="2.5" fill="#fff"/></svg>Googleマップ</a>
                 <p class="store-addr">JR京葉線 海浜幕張駅 北口 徒歩13分<br>バス「ZOZOPARK」停留所 徒歩3分</p>
-                <div class="store-links"><a href="https://www.goldsgym.jp/shop/makuhari-baypark-arena/" target="_blank" rel="noopener" class="store-btn">ホームページ</a><a href="https://www.goldsgym-membership.jp/nyukai/entries/entry" target="_blank" rel="noopener" class="store-btn">入会予約</a><a href="https://www.goldsgym-membership.jp/kengaku/visits/entry?CLUB_CD=000071&amp;MODE=2" target="_blank" rel="noopener" class="store-btn store-btn--gold">ジム体験を予約<span>（HYROXの利用は店舗に確認）</span></a></div>
+                <div class="store-links"><a href="https://www.goldsgym.jp/shop/makuhari-baypark-arena/" target="_blank" rel="noopener" class="store-btn">店舗公式サイト</a><a href="https://www.goldsgym-membership.jp/nyukai/entries/entry" target="_blank" rel="noopener" class="store-btn">入会予約</a><a href="https://www.goldsgym-membership.jp/kengaku/visits/entry?CLUB_CD=000071&amp;MODE=2" target="_blank" rel="noopener" class="store-btn store-btn--gold">ジム体験を予約<span>（HYROXの利用は店舗に確認）</span></a></div>
               </div>
             </details>
           </div>
         </div>
 
         <div class="store-card store-order-hamamatsucho" data-area="tokyo" data-store-id="hamamatsucho" data-monthly="11,550">
-          <img class="store-img" src="assets/store-photos/hamamatsucho-tokyo.png" alt="ゴールドジム浜松町東京 HYROXエリア">
+          <img class="store-img" src="assets/mobile/hamamatsucho-tokyo.webp" alt="ゴールドジム浜松町東京 HYROXエリア" loading="lazy">
           <div class="store-info">
             <h3><img class="store-brand-logo" src="assets/images/golds-gym-official-symbol.svg" alt="GOLD'S GYM" width="44" height="44"><span>浜松町東京</span></h3>
             <p class="store-nearest">JR浜松町駅 北口より徒歩2分</p>
-            
-            <a class="store-primary" href="#equipment" data-equipment-store="hamamatsucho">設備・利用条件を見る <span aria-hidden="true">→</span></a>
+
+            <a class="store-primary" href="#equipment" data-equipment-store="hamamatsucho">設備・利用条件を見る<i data-icon="right"></i></a>
             <details class="store-details">
               <summary>アクセス・店舗情報・入会</summary>
               <div class="store-detail-body">
                 <a class="store-phone" href="tel:0334342323">TEL 03-3434-2323</a>
                 <a class="store-map-link" href="#access-map" onclick="openStoreMap('hamamatsucho');return false;"><svg class="gmap-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#EA4335"/><circle cx="12" cy="9" r="2.5" fill="#fff"/></svg>Googleマップ</a>
                 <p class="store-addr">JR浜松町駅 北口より徒歩2分</p>
-                <div class="store-links"><a href="https://www.goldsgym.jp/shop/13210" target="_blank" rel="noopener" class="store-btn">ホームページ</a><a href="https://www.goldsgym-membership.jp/nyukai/entries/entry?CLUB_CD=000046" target="_blank" rel="noopener" class="store-btn">入会予約</a><a href="https://www.goldsgym-membership.jp/kengaku/visits/entry?CLUB_CD=000046&amp;MODE=2" target="_blank" rel="noopener" class="store-btn store-btn--gold">ジム体験を予約<span>（HYROXの利用は店舗に確認）</span></a></div>
+                <div class="store-links"><a href="https://www.goldsgym.jp/shop/13210" target="_blank" rel="noopener" class="store-btn">店舗公式サイト</a><a href="https://www.goldsgym-membership.jp/nyukai/entries/entry?CLUB_CD=000046" target="_blank" rel="noopener" class="store-btn">入会予約</a><a href="https://www.goldsgym-membership.jp/kengaku/visits/entry?CLUB_CD=000046&amp;MODE=2" target="_blank" rel="noopener" class="store-btn store-btn--gold">ジム体験を予約<span>（HYROXの利用は店舗に確認）</span></a></div>
               </div>
             </details>
           </div>
         </div>
 
         <div class="store-card store-order-ginza" data-area="tokyo" data-store-id="ginza" data-monthly="14,300">
-          <img class="store-img" src="assets/store-photos/ginza-tokyo.webp" alt="ゴールドジム銀座東京 HYROXトレーニング器具">
+          <img class="store-img" src="assets/mobile/ginza-tokyo.webp" alt="ゴールドジム銀座東京 HYROXトレーニング器具" loading="lazy">
           <div class="store-info">
             <h3><img class="store-brand-logo" src="assets/images/golds-gym-official-symbol.svg" alt="GOLD'S GYM" width="44" height="44"><span>銀座東京</span></h3>
             <p class="store-nearest">銀座一丁目駅 徒歩1分／有楽町駅 徒歩4分</p>
-            
-            <a class="store-primary" href="#equipment" data-equipment-store="ginza">設備・利用条件を見る <span aria-hidden="true">→</span></a>
+
+            <a class="store-primary" href="#equipment" data-equipment-store="ginza">設備・利用条件を見る<i data-icon="right"></i></a>
             <details class="store-details">
               <summary>アクセス・店舗情報・入会</summary>
               <div class="store-detail-body">
                 <a class="store-phone" href="tel:0335357373">TEL 03-3535-7373</a>
                 <a class="store-map-link" href="#access-map" onclick="openStoreMap('ginza');return false;"><svg class="gmap-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#EA4335"/><circle cx="12" cy="9" r="2.5" fill="#fff"/></svg>Googleマップ</a>
                 <p class="store-addr">銀座一丁目駅 徒歩1分／有楽町駅 徒歩4分</p>
-                <div class="store-links"><a href="https://www.goldsgym.jp/shop/ginza-tokyo/" target="_blank" rel="noopener" class="store-btn">ホームページ</a><a href="https://www.goldsgym-membership.jp/nyukai/entries/entry" target="_blank" rel="noopener" class="store-btn">入会予約</a><a href="https://www.goldsgym-membership.jp/kengaku/visits/entry?CLUB_CD=000035&amp;MODE=2" target="_blank" rel="noopener" class="store-btn store-btn--gold">ジム体験を予約<span>（HYROXの利用は店舗に確認）</span></a></div>
+                <div class="store-links"><a href="https://www.goldsgym.jp/shop/ginza-tokyo/" target="_blank" rel="noopener" class="store-btn">店舗公式サイト</a><a href="https://www.goldsgym-membership.jp/nyukai/entries/entry" target="_blank" rel="noopener" class="store-btn">入会予約</a><a href="https://www.goldsgym-membership.jp/kengaku/visits/entry?CLUB_CD=000035&amp;MODE=2" target="_blank" rel="noopener" class="store-btn store-btn--gold">ジム体験を予約<span>（HYROXの利用は店舗に確認）</span></a></div>
               </div>
             </details>
           </div>
         </div>
 
         <div class="store-card store-order-harajuku-tokyo" data-area="tokyo" data-store-id="harajuku-tokyo">
-          <img class="store-img" src="assets/store-photos/harajuku-tokyo-studio-b.webp" alt="ゴールドジム原宿東京 HYROXトレーニングスペース">
+          <img class="store-img" src="assets/mobile/harajuku-tokyo-studio-b.webp" alt="ゴールドジム原宿東京 HYROXトレーニングスペース" loading="lazy">
           <div class="store-info">
             <h3><img class="store-brand-logo" src="assets/images/golds-gym-official-symbol.svg" alt="GOLD'S GYM" width="44" height="44"><span>原宿東京</span></h3>
             <p class="store-nearest">明治神宮前駅 徒歩1分／JR原宿駅 徒歩3分</p>
-            
-            <a class="store-primary" href="#equipment" data-equipment-store="harajuku-tokyo">設備・利用条件を見る <span aria-hidden="true">→</span></a>
+
+            <a class="store-primary" href="#equipment" data-equipment-store="harajuku-tokyo">設備・利用条件を見る<i data-icon="right"></i></a>
             <details class="store-details">
               <summary>アクセス・店舗情報・入会</summary>
               <div class="store-detail-body">
                 <a class="store-phone" href="tel:0357663131">TEL 03-5766-3131</a>
                 <a class="store-map-link" href="#access-map" onclick="openStoreMap('harajuku-tokyo');return false;"><svg class="gmap-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#EA4335"/><circle cx="12" cy="9" r="2.5" fill="#fff"/></svg>Googleマップ</a>
                 <p class="store-addr">明治神宮前駅 徒歩1分／JR原宿駅 徒歩3分</p>
-                <div class="store-links"><a href="https://www.goldsgym.jp/shop/harajuku-tokyo/" target="_blank" rel="noopener" class="store-btn">ホームページ</a><a href="https://goldsgym-membership.jp/nyukai/entries/entry" target="_blank" rel="noopener" class="store-btn">入会予約</a><a href="https://www.goldsgym-membership.jp/kengaku/visits/entry?CLUB_CD=000007&amp;MODE=2" target="_blank" rel="noopener" class="store-btn store-btn--gold">ジム体験を予約<span>（HYROXの利用は店舗に確認）</span></a></div>
+                <div class="store-links"><a href="https://www.goldsgym.jp/shop/harajuku-tokyo/" target="_blank" rel="noopener" class="store-btn">店舗公式サイト</a><a href="https://goldsgym-membership.jp/nyukai/entries/entry" target="_blank" rel="noopener" class="store-btn">入会予約</a><a href="https://www.goldsgym-membership.jp/kengaku/visits/entry?CLUB_CD=000007&amp;MODE=2" target="_blank" rel="noopener" class="store-btn store-btn--gold">ジム体験を予約<span>（HYROXの利用は店舗に確認）</span></a></div>
               </div>
             </details>
           </div>
         </div>
 
         <div class="store-card store-order-harajuku-annex" data-area="tokyo" data-store-id="harajuku-annex" data-monthly="14,300">
-          <img class="store-img" src="assets/store-photos/harajuku-annex.jpg" alt="ゴールドジム原宿ANNEX HYROXトレーニングスペース">
+          <img class="store-img" src="assets/mobile/harajuku-annex.webp" alt="ゴールドジム原宿ANNEX HYROXトレーニングスペース" loading="lazy">
           <div class="store-info">
             <h3><img class="store-brand-logo" src="assets/images/golds-gym-official-symbol.svg" alt="GOLD'S GYM" width="44" height="44"><span>原宿ANNEX</span></h3>
             <p class="store-nearest">明治神宮前駅・JR原宿駅より徒歩5分</p>
-            
-            <a class="store-primary" href="#equipment" data-equipment-store="harajuku-annex">設備・利用条件を見る <span aria-hidden="true">→</span></a>
+
+            <a class="store-primary" href="#equipment" data-equipment-store="harajuku-annex">設備・利用条件を見る<i data-icon="right"></i></a>
             <details class="store-details">
               <summary>アクセス・店舗情報・入会</summary>
               <div class="store-detail-body">
                 <a class="store-phone" href="tel:0334087474">TEL 03-3408-7474</a>
                 <a class="store-map-link" href="#access-map" onclick="openStoreMap('harajuku-annex');return false;"><svg class="gmap-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#EA4335"/><circle cx="12" cy="9" r="2.5" fill="#fff"/></svg>Googleマップ</a>
                 <p class="store-addr">明治神宮前駅・JR原宿駅より徒歩5分</p>
-                <div class="store-links"><a href="https://www.goldsgym.jp/shop/harajuku-annex-tokyo/" target="_blank" rel="noopener" class="store-btn">ホームページ</a><a href="https://www.goldsgym-membership.jp/nyukai/entries/entry" target="_blank" rel="noopener" class="store-btn">入会予約</a><a href="https://www.goldsgym-membership.jp/kengaku/visits/entry?CLUB_CD=000058&amp;MODE=2" target="_blank" rel="noopener" class="store-btn store-btn--gold">ジム体験を予約<span>（HYROXの利用は店舗に確認）</span></a></div>
+                <div class="store-links"><a href="https://www.goldsgym.jp/shop/harajuku-annex-tokyo/" target="_blank" rel="noopener" class="store-btn">店舗公式サイト</a><a href="https://www.goldsgym-membership.jp/nyukai/entries/entry" target="_blank" rel="noopener" class="store-btn">入会予約</a><a href="https://www.goldsgym-membership.jp/kengaku/visits/entry?CLUB_CD=000058&amp;MODE=2" target="_blank" rel="noopener" class="store-btn store-btn--gold">ジム体験を予約<span>（HYROXの利用は店舗に確認）</span></a></div>
               </div>
             </details>
           </div>
         </div>
 
         <div class="store-card store-order-maebashi" data-area="kanto" data-store-id="maebashi">
-          <img class="store-img" src="store-updates/maebashi-20261026.jpg" alt="ゴールドジム 前橋インター HYROXトレーニングエリア" width="1300" height="975" loading="lazy">
+          <img class="store-img" src="assets/mobile/maebashi-20261026.webp" alt="ゴールドジム 前橋インター HYROXトレーニングエリア" width="1300" height="975" loading="lazy">
           <div class="store-info">
             <h3><img class="store-brand-logo" src="assets/images/golds-gym-official-symbol.svg" alt="GOLD'S GYM" width="44" height="44"><span>前橋インター</span></h3>
             <p class="store-nearest">新前橋駅より徒歩20分・車5分</p>
-            
-            <a class="store-primary" href="#equipment" data-equipment-store="maebashi">設備・利用条件を見る <span aria-hidden="true">→</span></a>
+
+            <a class="store-primary" href="#equipment" data-equipment-store="maebashi">設備・利用条件を見る<i data-icon="right"></i></a>
             <details class="store-details">
               <summary>アクセス・店舗情報・入会</summary>
               <div class="store-detail-body">
                 <a class="store-phone" href="tel:0273843033">TEL 027-384-3033</a>
                 <a class="store-map-link" href="#access-map" onclick="openStoreMap('maebashi');return false;"><svg class="gmap-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#EA4335"/><circle cx="12" cy="9" r="2.5" fill="#fff"/></svg>Googleマップ</a>
                 <p class="store-addr">新前橋駅より徒歩20分・車5分</p>
-                <div class="store-links"><a href="https://www.goldsgym.jp/shop/maebashi-inter/#shop-mv" target="_blank" rel="noopener" class="store-btn">ホームページ</a><a href="https://www.goldsgym-membership.jp/nyukai/entries/entry" target="_blank" rel="noopener" class="store-btn">入会予約</a><a href="https://www.goldsgym-membership.jp/kengaku/visits/entry?CLUB_CD=000075&amp;MODE=2" target="_blank" rel="noopener" class="store-btn store-btn--gold">ジム体験を予約<span>（HYROXの利用は店舗に確認）</span></a></div>
+                <div class="store-links"><a href="https://www.goldsgym.jp/shop/maebashi-inter/#shop-mv" target="_blank" rel="noopener" class="store-btn">店舗公式サイト</a><a href="https://www.goldsgym-membership.jp/nyukai/entries/entry" target="_blank" rel="noopener" class="store-btn">入会予約</a><a href="https://www.goldsgym-membership.jp/kengaku/visits/entry?CLUB_CD=000075&amp;MODE=2" target="_blank" rel="noopener" class="store-btn store-btn--gold">ジム体験を予約<span>（HYROXの利用は店舗に確認）</span></a></div>
               </div>
             </details>
           </div>
         </div>
 
         <div class="store-card store-order-saitama" data-area="kanto" data-store-id="saitama" data-monthly="11,550">
-          <img class="store-img store-img--saitama" src="assets/store-photos/saitama-super-arena.jpeg" alt="ゴールドジムさいたまスーパーアリーナ HYROXエリア">
+          <img loading="lazy" class="store-img store-img--saitama" src="assets/mobile/saitama-super-arena.webp" alt="ゴールドジムさいたまスーパーアリーナ HYROXエリア">
           <div class="store-info">
             <h3><img class="store-brand-logo" src="assets/images/golds-gym-official-symbol.svg" alt="GOLD'S GYM" width="44" height="44"><span>さいたまスーパー<br>アリーナ</span></h3>
             <p class="store-nearest">さいたま新都心駅より徒歩3分、北与野駅より徒歩5分</p>
-            
-            <a class="store-primary" href="#equipment" data-equipment-store="saitama">設備・利用条件を見る <span aria-hidden="true">→</span></a>
+
+            <a class="store-primary" href="#equipment" data-equipment-store="saitama">設備・利用条件を見る<i data-icon="right"></i></a>
             <details class="store-details">
               <summary>アクセス・店舗情報・入会</summary>
               <div class="store-detail-body">
                 <a class="store-phone" href="tel:0486003939">TEL 048-600-3939</a>
                 <a class="store-map-link" href="#access-map" onclick="openStoreMap('saitama');return false;"><svg class="gmap-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#EA4335"/><circle cx="12" cy="9" r="2.5" fill="#fff"/></svg>Googleマップ</a>
                 <p class="store-addr">さいたま新都心駅より徒歩3分、北与野駅より徒歩5分</p>
-                <div class="store-links"><a href="https://www.goldsgym.jp/shop/11110" target="_blank" rel="noopener" class="store-btn">ホームページ</a><a href="https://www.goldsgym-membership.jp/nyukai/entries/entry?CLUB_CD=000005" target="_blank" rel="noopener" class="store-btn">入会予約</a><a href="https://www.goldsgym-membership.jp/kengaku/visits/entry?CLUB_CD=000005&amp;MODE=2" target="_blank" rel="noopener" class="store-btn store-btn--gold">ジム体験を予約<span>（HYROXの利用は店舗に確認）</span></a></div>
+                <div class="store-links"><a href="https://www.goldsgym.jp/shop/11110" target="_blank" rel="noopener" class="store-btn">店舗公式サイト</a><a href="https://www.goldsgym-membership.jp/nyukai/entries/entry?CLUB_CD=000005" target="_blank" rel="noopener" class="store-btn">入会予約</a><a href="https://www.goldsgym-membership.jp/kengaku/visits/entry?CLUB_CD=000005&amp;MODE=2" target="_blank" rel="noopener" class="store-btn store-btn--gold">ジム体験を予約<span>（HYROXの利用は店舗に確認）</span></a></div>
               </div>
             </details>
           </div>
         </div>
 
         <div class="store-card store-order-hamamatsu" data-area="tokai" data-store-id="hamamatsu" data-monthly="9,900">
-          <img class="store-img" src="store-updates/hamamatsu-20261025.jpg" alt="ゴールドジム浜松静岡 HYROXトレーニングエリア" width="1300" height="975" loading="lazy">
+          <img class="store-img" src="assets/mobile/hamamatsu-20261025.webp" alt="ゴールドジム浜松静岡 HYROXトレーニングエリア" width="1300" height="975" loading="lazy">
           <div class="store-info">
             <h3><img class="store-brand-logo" src="assets/images/golds-gym-official-symbol.svg" alt="GOLD'S GYM" width="44" height="44"><span>浜松静岡</span></h3>
             <p class="store-state">HYROXエリア プレオープン</p>
             <p class="store-nearest">JR浜松駅より徒歩7分</p>
-            
-            <a class="store-primary" href="#equipment" data-equipment-store="hamamatsu">設備・利用条件を見る <span aria-hidden="true">→</span></a>
+
+            <a class="store-primary" href="#equipment" data-equipment-store="hamamatsu">設備・利用条件を見る<i data-icon="right"></i></a>
             <details class="store-details">
               <summary>アクセス・店舗情報・入会</summary>
               <div class="store-detail-body">
                 <a class="store-phone" href="tel:0534593838">TEL 053-459-3838</a>
                 <a class="store-map-link" href="#access-map" onclick="openStoreMap('hamamatsu');return false;"><svg class="gmap-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#EA4335"/><circle cx="12" cy="9" r="2.5" fill="#fff"/></svg>Googleマップ</a>
                 <p class="store-addr">JR浜松駅より徒歩7分<br>静岡県浜松市中央区鍛冶町100-1<br>ZAZACITY浜松中央館 2F</p>
-                <div class="store-links"><a href="https://www.goldsgym.jp/shop/hamamatsu-sizuoka/" target="_blank" rel="noopener" class="store-btn">ホームページ</a><a href="https://goldsgym-membership.jp/nyukai/entries/entry" target="_blank" rel="noopener" class="store-btn">入会予約</a><a href="https://www.goldsgym-membership.jp/kengaku/visits/entry?CLUB_CD=000064&amp;MODE=2" target="_blank" rel="noopener" class="store-btn store-btn--gold">ジム体験を予約<span>（HYROXの利用は店舗に確認）</span></a></div>
+                <div class="store-links"><a href="https://www.goldsgym.jp/shop/hamamatsu-sizuoka/" target="_blank" rel="noopener" class="store-btn">店舗公式サイト</a><a href="https://goldsgym-membership.jp/nyukai/entries/entry" target="_blank" rel="noopener" class="store-btn">入会予約</a><a href="https://www.goldsgym-membership.jp/kengaku/visits/entry?CLUB_CD=000064&amp;MODE=2" target="_blank" rel="noopener" class="store-btn store-btn--gold">ジム体験を予約<span>（HYROXの利用は店舗に確認）</span></a></div>
               </div>
             </details>
           </div>
         </div>
 
         <div class="store-card store-order-kashihara" data-area="kansai" data-store-id="kashihara" data-monthly="9,900">
-          <img class="store-img" src="assets/store-photos/kashihara-nara.jpg" alt="ゴールドジム橿原奈良 HYROXトレーニングエリア">
+          <img class="store-img" src="assets/mobile/kashihara-nara.webp" alt="ゴールドジム橿原奈良 HYROXトレーニングエリア" loading="lazy">
           <div class="store-info">
             <h3><img class="store-brand-logo" src="assets/images/golds-gym-official-symbol.svg" alt="GOLD'S GYM" width="44" height="44"><span>橿原奈良</span></h3>
             <p class="store-nearest">近鉄橿原線 新ノ口駅より徒歩約7分</p>
-            
-            <a class="store-primary" href="#equipment" data-equipment-store="kashihara">設備・利用条件を見る <span aria-hidden="true">→</span></a>
+
+            <a class="store-primary" href="#equipment" data-equipment-store="kashihara">設備・利用条件を見る<i data-icon="right"></i></a>
             <details class="store-details">
               <summary>アクセス・店舗情報・入会</summary>
               <div class="store-detail-body">
                 <a class="store-phone" href="tel:0744220330">TEL 0744-22-0330</a>
                 <a class="store-map-link" href="#access-map" onclick="openStoreMap('kashihara');return false;"><svg class="gmap-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#EA4335"/><circle cx="12" cy="9" r="2.5" fill="#fff"/></svg>Googleマップ</a>
                 <p class="store-addr">近鉄橿原線 新ノ口駅より徒歩約7分</p>
-                <div class="store-links"><a href="https://www.goldsgym.jp/shop/190306" target="_blank" rel="noopener" class="store-btn">ホームページ</a><a href="https://goldsgym-fc.fitnesslink.jp/seriousfitness/entries/entry?CLUB_CD=010802" target="_blank" rel="noopener" class="store-btn">入会予約</a></div>
+                <div class="store-links"><a href="https://www.goldsgym.jp/shop/190306" target="_blank" rel="noopener" class="store-btn">店舗公式サイト</a><a href="https://goldsgym-fc.fitnesslink.jp/seriousfitness/entries/entry?CLUB_CD=010802" target="_blank" rel="noopener" class="store-btn">入会予約</a></div>
               </div>
             </details>
           </div>
         </div>
 
         <div class="store-card store-order-hakata" data-area="kyushu" data-store-id="hakata" data-monthly="10,670">
-          <img class="store-img" src="store-updates/hakata-20261026.jpg" alt="ゴールドジム コマーシャルモール博多 HYROXトレーニングエリア" width="1300" height="975" loading="lazy">
+          <img class="store-img" src="assets/mobile/hakata-20261026.webp" alt="ゴールドジム コマーシャルモール博多 HYROXトレーニングエリア" width="1300" height="975" loading="lazy">
           <div class="store-info">
             <h3><img class="store-brand-logo" src="assets/images/golds-gym-official-symbol.svg" alt="GOLD'S GYM" width="44" height="44"><span>コマーシャルモール<br>博多</span></h3>
             <p class="store-nearest">JR竹下駅 徒歩18分<br>バス「東光寺北口」徒歩2分</p>
             <p class="store-critical">通常の施設利用料金が必要です。HYROXの利用条件は店舗へご確認ください。</p>
-            
-            <a class="store-primary" href="#equipment" data-equipment-store="hakata">設備・利用条件を見る <span aria-hidden="true">→</span></a>
+
+            <a class="store-primary" href="#equipment" data-equipment-store="hakata">設備・利用条件を見る<i data-icon="right"></i></a>
             <details class="store-details">
               <summary>アクセス・店舗情報・入会</summary>
               <div class="store-detail-body">
                 <a class="store-phone" href="tel:0924777979">TEL 092-477-7979</a>
                 <a class="store-map-link" href="#access-map" onclick="openStoreMap('hakata');return false;"><svg class="gmap-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#EA4335"/><circle cx="12" cy="9" r="2.5" fill="#fff"/></svg>Googleマップ</a>
                 <p class="store-addr">JR竹下駅 徒歩18分<br>バス「東光寺北口」徒歩2分</p>
-                <div class="store-links"><a href="https://www.goldsgym.jp/shop/commercial-mall-hakata/" target="_blank" rel="noopener" class="store-btn">ホームページ</a><a href="https://www.goldsgym-membership.jp/nyukai/entries/entry" target="_blank" rel="noopener" class="store-btn">入会予約</a><a href="https://www.goldsgym-membership.jp/kengaku/visits/entry?CLUB_CD=000045&amp;MODE=2" target="_blank" rel="noopener" class="store-btn store-btn--gold">ジム体験を予約<span>（HYROXの利用は店舗に確認）</span></a></div>
+                <div class="store-links"><a href="https://www.goldsgym.jp/shop/commercial-mall-hakata/" target="_blank" rel="noopener" class="store-btn">店舗公式サイト</a><a href="https://www.goldsgym-membership.jp/nyukai/entries/entry" target="_blank" rel="noopener" class="store-btn">入会予約</a><a href="https://www.goldsgym-membership.jp/kengaku/visits/entry?CLUB_CD=000045&amp;MODE=2" target="_blank" rel="noopener" class="store-btn store-btn--gold">ジム体験を予約<span>（HYROXの利用は店舗に確認）</span></a></div>
               </div>
             </details>
           </div>
         </div>
 
         <div class="store-card store-order-minamifunabashi" data-area="kanto" data-store-id="minamifunabashi" data-monthly="11,550">
-          <img class="store-img" src="store-updates/minamifunabashi-20261109.jpg" alt="ゴールドジム南船橋千葉のHYROXトレーニング設備" width="1536" height="1152" loading="lazy">
+          <img class="store-img" src="assets/mobile/minamifunabashi-20261109.webp" alt="ゴールドジム南船橋千葉のHYROXトレーニング設備" width="1536" height="1152" loading="lazy">
           <div class="store-info">
             <h3><img class="store-brand-logo" src="assets/images/golds-gym-official-symbol.svg" alt="GOLD'S GYM" width="44" height="44"><span>南船橋千葉</span></h3>
-            
+
             <p class="store-nearest">JR南船橋駅より徒歩約10分<br>京成船橋競馬場駅より徒歩約5分</p>
-            <a class="store-primary" href="#equipment" data-equipment-store="minamifunabashi">設備・利用条件を見る <span aria-hidden="true">→</span></a>
+            <a class="store-primary" href="#equipment" data-equipment-store="minamifunabashi">設備・利用条件を見る<i data-icon="right"></i></a>
             <details class="store-details"><summary>アクセス・店舗情報・入会</summary><div class="store-detail-body">
             <a class="store-phone" href="tel:0474952525">TEL 047-495-2525</a>
             <a class="store-map-link" href="#access-map" onclick="openStoreMap('minamifunabashi');return false;">Googleマップ</a>
             <p class="store-addr">JR南船橋駅より徒歩約10分<br>京成船橋競馬場駅より徒歩約5分<br>船橋市浜町2-2-7<br>ららぽーとTOKYO-BAY North Gate 4F</p>
-            
-            <div class="store-links"><a href="https://www.goldsgym.jp/shop/minamifunabashi-chiba/" target="_blank" rel="noopener" class="store-btn">ホームページ</a><a href="https://goldsgym-membership.jp/nyukai/entries/entry" target="_blank" rel="noopener" class="store-btn">入会予約</a><a href="https://www.goldsgym-membership.jp/kengaku/visits/entry?CLUB_CD=000054&amp;MODE=2" target="_blank" rel="noopener" class="store-btn store-btn--gold">ジム体験を予約<span>（HYROXの利用は店舗に確認）</span></a></div>
+
+            <div class="store-links"><a href="https://www.goldsgym.jp/shop/minamifunabashi-chiba/" target="_blank" rel="noopener" class="store-btn">店舗公式サイト</a><a href="https://goldsgym-membership.jp/nyukai/entries/entry" target="_blank" rel="noopener" class="store-btn">入会予約</a><a href="https://www.goldsgym-membership.jp/kengaku/visits/entry?CLUB_CD=000054&amp;MODE=2" target="_blank" rel="noopener" class="store-btn store-btn--gold">ジム体験を予約<span>（HYROXの利用は店舗に確認）</span></a></div>
             </div></details>
           </div>
         </div>
 
 
         <div class="store-card store-order-tsudanuma" data-area="kanto" data-store-id="tsudanuma" data-monthly="11,550">
-          <img class="store-img" src="store-updates/tsudanuma-20261109.jpg" alt="ゴールドジム津田沼千葉 HYROXトレーニング設備" width="1600" height="1344" loading="lazy">
+          <img class="store-img" src="assets/mobile/tsudanuma-20261109.webp" alt="ゴールドジム津田沼千葉 HYROXトレーニング設備" width="1600" height="1344" loading="lazy">
           <div class="store-info">
             <h3><img class="store-brand-logo" src="assets/images/golds-gym-official-symbol.svg" alt="GOLD'S GYM" width="44" height="44"><span>津田沼千葉</span></h3>
             <p class="store-nearest">京成津田沼駅より徒歩2分</p>
-            <a class="store-primary" href="#equipment" data-equipment-store="tsudanuma">設備・利用条件を見る <span aria-hidden="true">→</span></a>
+            <a class="store-primary" href="#equipment" data-equipment-store="tsudanuma">設備・利用条件を見る<i data-icon="right"></i></a>
             <details class="store-details"><summary>アクセス・店舗情報・入会</summary><div class="store-detail-body">
               <a class="store-phone" href="tel:0474550022">TEL 047-455-0022</a>
               <a class="store-map-link" href="#access-map" onclick="openStoreMap('tsudanuma');return false;">Googleマップ</a>
               <p class="store-addr">千葉県習志野市津田沼5-12-4<br>NARASHINO CREST 地下1階</p>
-              <div class="store-links"><a href="https://www.goldsgym.jp/shop/tsudanuma-chiba/" target="_blank" rel="noopener" class="store-btn">ホームページ</a><a href="https://goldsgym-membership.jp/nyukai/entries/entry" target="_blank" rel="noopener" class="store-btn">入会予約</a><a href="https://www.goldsgym-membership.jp/kengaku/visits/entry?CLUB_CD=000038&amp;MODE=2" target="_blank" rel="noopener" class="store-btn store-btn--gold">ジム体験を予約<span>（HYROXの利用は店舗に確認）</span></a></div>
+              <div class="store-links"><a href="https://www.goldsgym.jp/shop/tsudanuma-chiba/" target="_blank" rel="noopener" class="store-btn">店舗公式サイト</a><a href="https://goldsgym-membership.jp/nyukai/entries/entry" target="_blank" rel="noopener" class="store-btn">入会予約</a><a href="https://www.goldsgym-membership.jp/kengaku/visits/entry?CLUB_CD=000038&amp;MODE=2" target="_blank" rel="noopener" class="store-btn store-btn--gold">ジム体験を予約<span>（HYROXの利用は店舗に確認）</span></a></div>
             </div></details>
           </div>
         </div>
         <div class="store-card store-order-totsuka" data-area="kanto" data-store-id="totsuka" data-monthly="11,660">
-          <img class="store-img" src="assets/store-photos/totsuka-turf-20261110.jpg" alt="ゴールドジム戸塚神奈川 HYROXターフ・トレーニング器具" loading="lazy">
-          
+          <img class="store-img" src="assets/mobile/totsuka-turf-20261110.webp" alt="ゴールドジム戸塚神奈川 HYROXターフ・トレーニング器具" loading="lazy">
+
           <div class="store-info">
             <h3><img class="store-brand-logo" src="assets/images/golds-gym-official-symbol.svg" alt="GOLD'S GYM" width="44" height="44"><span>戸塚神奈川</span></h3>
             <p class="store-nearest">JR・市営地下鉄ブルーライン 戸塚駅より徒歩1分<br>JR地下改札から直結</p>
-            <a class="store-primary" href="#equipment" data-equipment-store="totsuka">設備・利用条件を見る <span aria-hidden="true">→</span></a>
+            <a class="store-primary" href="#equipment" data-equipment-store="totsuka">設備・利用条件を見る<i data-icon="right"></i></a>
             <details class="store-details"><summary>アクセス・店舗情報・入会</summary><div class="store-detail-body">
               <a class="store-phone" href="tel:0458691222">TEL 045-869-1222</a>
               <a class="store-map-link" href="#access-map" onclick="openStoreMap('totsuka');return false;">Googleマップ</a>
               <p class="store-addr">神奈川県横浜市戸塚区戸塚町10<br>戸塚モディ6階</p>
-              
-              <div class="store-links"><a href="https://www.goldsgym.jp/shop/totsuka-kanagawa/news/40009/?shop=totsuka-kanagawa" class="store-btn" target="_blank" rel="noopener">利用時間を確認（公式）</a><a href="https://www.goldsgym.jp/shop/totsuka-kanagawa/" target="_blank" rel="noopener" class="store-btn">ホームページ</a><a href="https://www.goldsgym-membership.jp/nyukai/entries/entry" target="_blank" rel="noopener" class="store-btn">WEB入会</a><a href="https://www.goldsgym-membership.jp/kengaku/visits/entry?CLUB_CD=000036&amp;MODE=2" target="_blank" rel="noopener" class="store-btn store-btn--gold">ジム体験を予約<span>（HYROXの利用は店舗に確認）</span></a></div>
+
+              <div class="store-links"><a href="https://www.goldsgym.jp/shop/totsuka-kanagawa/news/40009/?shop=totsuka-kanagawa" class="store-btn" target="_blank" rel="noopener">利用時間を確認（公式）</a><a href="https://www.goldsgym.jp/shop/totsuka-kanagawa/" target="_blank" rel="noopener" class="store-btn">店舗公式サイト</a><a href="https://www.goldsgym-membership.jp/nyukai/entries/entry" target="_blank" rel="noopener" class="store-btn">WEB入会</a><a href="https://www.goldsgym-membership.jp/kengaku/visits/entry?CLUB_CD=000036&amp;MODE=2" target="_blank" rel="noopener" class="store-btn store-btn--gold">ジム体験を予約<span>（HYROXの利用は店舗に確認）</span></a></div>
             </div></details>
           </div>
         </div>
 
       </div>
-      <div class="store-carousel-dots" id="store-carousel-dots" aria-hidden="true"></div>
-      <p class="store-trial-note">体験予約は通常ジムの体験予約です。HYROXの利用条件・予約方法は各店舗へご確認ください。</p>
+      <button id="more-stores" class="more" hidden>もっと見る</button>
+      <div id="access-map" hidden>
+        <div id="map-store-buttons" aria-label="表示する店舗を選択"></div>
+        <div class="map-preview">
+          <iframe id="hyrox-store-map" title="店舗の地図" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <div class="map-selected-info" aria-live="polite">
+            <h3 id="map-selected-name"></h3><p id="map-selected-access"></p>
+            <a id="map-external-link" target="_blank" rel="noopener">Google マップで開く<i data-icon="external"></i></a>
+            <button class="dark" id="map-equipment">設備・利用条件を見る<i data-icon="right"></i></button>
+          </div>
+        </div>
+      </div>
+      <p class="store-trial-note">ジム体験は通常の施設体験です。HYROX設備の利用は予約前に店舗へご確認ください。</p>
     </div>
   </section>
+
+  <dialog id="selected-store" aria-labelledby="sheet-name">
+    <header class="sheet-head">
+      <div><p>設備・利用条件</p><h2 id="sheet-name"></h2></div>
+      <button id="equipment-return" class="close" aria-label="店舗に戻る" autofocus><i data-icon="close"></i></button>
+    </header>
+    <div class="sheet-scroll" tabindex="0" role="region" aria-label="種目と利用条件">
+      <div id="exercise-groups"></div>
+      <div id="sheet-info"></div>
+    </div>
+    <div class="sheet-foot"></div>
+  </dialog>
 
   <dialog class="store-condition-dialog" id="store-condition-dialog" aria-labelledby="store-condition-title">
     <div class="store-condition-dialog-head">
@@ -382,44 +417,32 @@
   <!-- WHAT IS HYROX -->
   <section class="about" id="about">
     <div class="container">
-      <p class="section-label">WHAT IS HYROX</p>
-      <h2 class="section-title">HYROXとは？</h2>
       <div class="about-copy">
-        <p>HYROXは、1kmランとワークアウトを交互に8回行うレースです。</p>
-        <p>大会は広々とした屋内会場で開催され、スタートからフィニッシュまで観客の応援に包まれます。<br>世界中どこでも同じフォーマットで開催されるため、グローバルランキングや世界選手権にもつながります。</p>
+        <h2>HYROXとは？</h2>
+        <p>HYROXは、1kmランとワークアウトを交互に8回行うレースです。走る距離は合計8km。走るたびに、押す、引く、運ぶといった異なる動きに挑みます。</p>
+        <a href="#race-flow">8種目を見てみる<i data-icon="right"></i></a>
       </div>
-      <div class="about-subsection about-subsection--movie">
-        <div class="about-video-block">
-          <div class="about-video-copy">
-            <p class="section-label">MOVIE</p>
-            <h3>まずは、HYROXの<br>空気感を動画で。</h3>
-            <p>ランとワークアウトを交互に行うレースの雰囲気を、短い動画で確認できます。</p>
-          </div>
-          <div class="video-frame">
-            <video poster="assets/hyrox-events/hyrox-start.webp" src="assets/video/what-is-hyrox-web.mp4" controls playsinline preload="metadata"></video>
-          </div>
-        </div>
-      </div>
+      <button class="film-cover watch" aria-label="HYROXの紹介動画を再生">
+        <img loading="lazy" src="assets/mobile/hyrox-start.webp" width="1200" height="800" alt="HYROXのスタート">
+        <i data-icon="play"></i>
+      </button>
     </div>
   </section>
+  <dialog id="movie" aria-label="HYROXの紹介動画">
+    <button class="close" aria-label="動画を閉じる"><i data-icon="close"></i></button>
+    <video src="assets/video/what-is-hyrox-web.mp4" controls playsinline preload="none" poster="assets/hyrox-events/hyrox-start.webp"></video>
+  </dialog>
 
   <!-- RACE FLOW -->
   <section class="race-section" id="race-flow">
     <div class="container">
       <div class="race-section-inner">
-        <div class="about-block-heading">
-          <p class="section-label">RACE FLOW</p>
-          <h3>HYROXの流れ</h3>
-        </div>
-        <details class="race-map" open>
-          <summary class="race-map-summary">HYROXの流れを見る</summary>
-          <p class="race-flow-lead">1km RUNと8種目を交互に行い、GOALを目指します。</p>
+        <h2>8種目のガイド</h2>
+        <p class="lead">各種目の前に1kmを走ります。種目を選ぶと動きとルールを確認できます。</p>
           <div class="race-flow-track">
             <div class="race-route-row">
-              <div class="race-flow-node race-flow-node--terminal">START</div>
-              <div class="race-run-step">1km RUN</div>
               <article class="race-flow-card">
-                <img src="assets/hyrox-events/skierg.webp" alt="SkiErg" onclick="openLightbox(this.src, this.alt)" tabindex="0" role="button" aria-label="SkiErgの画像を拡大">
+                <img loading="lazy" src="assets/mobile/skierg.webp" alt="SkiErg" onclick="openLightbox(this.src, this.alt)" tabindex="0" role="button" aria-label="SkiErgの画像を拡大">
                 <div class="race-flow-body">
                   <p class="race-flow-number">01</p>
                   <h4>SkiErg</h4>
@@ -427,9 +450,8 @@
                   <button type="button" onclick="openRuleModal('skierg')" aria-label="SkiErgの詳細を見る">詳細を見る</button>
                 </div>
               </article>
-              <div class="race-run-step">1km RUN</div>
               <article class="race-flow-card">
-                <img src="assets/hyrox-events/sled-push.jpeg" alt="Sled Push" onclick="openLightbox(this.src, this.alt)" tabindex="0" role="button" aria-label="Sled Pushの画像を拡大">
+                <img loading="lazy" src="assets/mobile/sled-push.webp" alt="Sled Push" onclick="openLightbox(this.src, this.alt)" tabindex="0" role="button" aria-label="Sled Pushの画像を拡大">
                 <div class="race-flow-body">
                   <p class="race-flow-number">02</p>
                   <h4>Sled Push</h4>
@@ -439,11 +461,10 @@
               </article>
             </div>
 
-            <div class="race-route-turn race-route-turn--right"><span class="race-route-label">1km RUN</span></div>
 
             <div class="race-route-row race-route-row--reverse">
               <article class="race-flow-card">
-                <img src="assets/hyrox-events/sled-pull.jpeg" alt="Sled Pull" onclick="openLightbox(this.src, this.alt)" tabindex="0" role="button" aria-label="Sled Pullの画像を拡大">
+                <img loading="lazy" src="assets/mobile/sled-pull.webp" alt="Sled Pull" onclick="openLightbox(this.src, this.alt)" tabindex="0" role="button" aria-label="Sled Pullの画像を拡大">
                 <div class="race-flow-body">
                   <p class="race-flow-number">03</p>
                   <h4>Sled Pull</h4>
@@ -451,9 +472,8 @@
                   <button type="button" onclick="openRuleModal('sled-pull')" aria-label="Sled Pullの詳細を見る">詳細を見る</button>
                 </div>
               </article>
-              <div class="race-run-step">1km RUN</div>
               <article class="race-flow-card">
-                <img src="assets/hyrox-events/burpee-broad-jump.jpg" alt="Burpee Broad Jump" onclick="openLightbox(this.src, this.alt)" tabindex="0" role="button" aria-label="Burpee Broad Jumpの画像を拡大">
+                <img loading="lazy" src="assets/mobile/burpee-broad-jump.webp" alt="Burpee Broad Jump" onclick="openLightbox(this.src, this.alt)" tabindex="0" role="button" aria-label="Burpee Broad Jumpの画像を拡大">
                 <div class="race-flow-body">
                   <p class="race-flow-number">04</p>
                   <h4>Burpee Broad Jump</h4>
@@ -461,9 +481,8 @@
                   <button type="button" onclick="openRuleModal('burpee')" aria-label="Burpee Broad Jumpの詳細を見る">詳細を見る</button>
                 </div>
               </article>
-              <div class="race-run-step">1km RUN</div>
               <article class="race-flow-card">
-                <img src="assets/hyrox-events/rowing.jpeg" alt="Rowing" onclick="openLightbox(this.src, this.alt)" tabindex="0" role="button" aria-label="Rowingの画像を拡大">
+                <img loading="lazy" src="assets/mobile/rowing.webp" alt="Rowing" onclick="openLightbox(this.src, this.alt)" tabindex="0" role="button" aria-label="Rowingの画像を拡大">
                 <div class="race-flow-body">
                   <p class="race-flow-number">05</p>
                   <h4>Rowing</h4>
@@ -473,11 +492,10 @@
               </article>
             </div>
 
-            <div class="race-route-turn race-route-turn--left"><span class="race-route-label">1km RUN</span></div>
 
             <div class="race-route-row race-route-row--final">
               <article class="race-flow-card">
-                <img src="assets/hyrox-events/farmers-carry.jpeg" alt="Farmers Carry" onclick="openLightbox(this.src, this.alt)" tabindex="0" role="button" aria-label="Farmers Carryの画像を拡大">
+                <img loading="lazy" src="assets/mobile/farmers-carry.webp" alt="Farmers Carry" onclick="openLightbox(this.src, this.alt)" tabindex="0" role="button" aria-label="Farmers Carryの画像を拡大">
                 <div class="race-flow-body">
                   <p class="race-flow-number">06</p>
                   <h4>Farmers Carry</h4>
@@ -485,9 +503,8 @@
                   <button type="button" onclick="openRuleModal('farmers-carry')" aria-label="Farmers Carryの詳細を見る">詳細を見る</button>
                 </div>
               </article>
-              <div class="race-run-step">1km RUN</div>
               <article class="race-flow-card">
-                <img src="assets/hyrox-events/sandbag-lunges.jpeg" alt="Sandbag Lunges" onclick="openLightbox(this.src, this.alt)" tabindex="0" role="button" aria-label="Sandbag Lungesの画像を拡大">
+                <img loading="lazy" src="assets/mobile/sandbag-lunges.webp" alt="Sandbag Lunges" onclick="openLightbox(this.src, this.alt)" tabindex="0" role="button" aria-label="Sandbag Lungesの画像を拡大">
                 <div class="race-flow-body">
                   <p class="race-flow-number">07</p>
                   <h4>Sandbag Lunges</h4>
@@ -495,9 +512,8 @@
                   <button type="button" onclick="openRuleModal('sandbag-lunges')" aria-label="Sandbag Lungesの詳細を見る">詳細を見る</button>
                 </div>
               </article>
-              <div class="race-run-step">1km RUN</div>
               <article class="race-flow-card">
-                <img src="assets/hyrox-events/wall-balls.jpeg" alt="Wall Balls" onclick="openLightbox(this.src, this.alt)" tabindex="0" role="button" aria-label="Wall Ballsの画像を拡大">
+                <img loading="lazy" src="assets/mobile/wall-balls.webp" alt="Wall Balls" onclick="openLightbox(this.src, this.alt)" tabindex="0" role="button" aria-label="Wall Ballsの画像を拡大">
                 <div class="race-flow-body">
                   <p class="race-flow-number">08</p>
                   <h4>Wall Balls</h4>
@@ -505,19 +521,17 @@
                   <button type="button" onclick="openRuleModal('wall-balls')" aria-label="Wall Ballsの詳細を見る">詳細を見る</button>
                 </div>
               </article>
-              <div class="race-flow-node race-flow-node--terminal">GOAL</div>
             </div>
           </div>
-        </details>
         <details class="race-overview-panel">
           <summary>種目・距離・重量一覧</summary>
           <div class="race-overview">
             <div class="race-overview-head">
-              <p class="section-label">EVENT LIST</p>
-              <h3>種目・距離・重量一覧</h3>
+
+
               <p>HYROXは「1km RUN」と下記8種目を交互に行うレースです。重量はカテゴリーにより変わります。</p>
             </div>
-            <div class="race-overview-table-wrap" tabindex="0" role="region" aria-label="種目・距離・重量一覧">
+            <div class="race-overview-table-wrap" role="region" aria-label="種目・距離・重量一覧">
               <table class="race-overview-table">
                 <thead>
                   <tr>
@@ -613,47 +627,22 @@
     </div>
   </section>
 
-  <!-- WHY GOLD'S GYM -->
   <section class="why" id="why">
     <div class="container">
-      <p class="section-label">WHY GOLD'S GYM</p>
-      <h2 class="section-title">GOLD'S GYMの<br>ハイロックストレーニングクラブ</h2>
-      <div class="why-grid" id="why-slides" role="region" aria-label="トレーニングクラブの3つの特長">
-        <div class="why-card">
-          <div class="why-img" style="background-image:url('https://hyroxjapan.com/wp-content/uploads/2022/06/Pro-Athlete-pushing-the-HYROX-sled-1024x682.jpg')"></div>
-          <div class="why-text">
-            <p class="why-num">01</p>
-            <h3>HYROXエリアを自由に利用</h3>
-            <p>対象店舗では、決まったプログラム参加を前提にせず、自分のペースでHYROX種目の練習ができます。</p>
-          </div>
-        </div>
-        <div class="why-card">
-          <div class="why-img" style="background-image:url('https://hyroxjapan.com/wp-content/uploads/2022/06/female-HYROX-athlete-pulling-the-Sled.jpg')"></div>
-          <div class="why-text">
-            <p class="why-num">02</p>
-            <h3>本番を想定した練習ができる</h3>
-            <p>SkiErg、Sled、Rowingなどの種目を組み合わせ、レースに近い流れで練習できます。</p>
-          </div>
-        </div>
-        <div class="why-card">
-          <div class="why-img" style="background-image:url('https://hyroxjapan.com/wp-content/uploads/2022/06/Relay-Team-finishing-the-HYROX-race-1024x682.jpg')"></div>
-          <div class="why-text">
-            <p class="why-num">03</p>
-            <h3>筋力と持久力を同時に鍛えられる</h3>
-            <p>ウエイト・有酸素・ファンクショナルを組み合わせ、HYROXに必要な身体の土台を作れます。</p>
-          </div>
-        </div>
+      <h2>初めての練習に向けて</h2>
+      <div class="why-grid">
+        <article><i data-icon="pin"></i><h3>通いやすい店舗を選ぶ</h3><p>最寄り駅や練習したい種目で絞り込み、気になる店舗を保存できます。</p><a href="#stores">店舗を探す<i data-icon="right"></i></a></article>
+        <article><i data-icon="weights"></i><h3>使える器具を確認する</h3><p>本番と同じ器具で練習できる種目と、別の設備を使う種目があります。</p><a href="#equipment">店舗の設備を比較<i data-icon="right"></i></a></article>
+        <article><i data-icon="phone"></i><h3>体験の前に相談する</h3><p>通常のジム体験でHYROXの練習ができるか、利用時間や料金とあわせて店舗に確認しましょう。</p><a href="#faq">よくある質問<i data-icon="right"></i></a></article>
       </div>
-      <p class="usage-note">一部スクール・イベント開催時はご利用いただけません。利用可能時間は店舗までお問い合わせください。</p>
     </div>
   </section>
 
   <!-- EQUIPMENT -->
   <section class="equipment" id="equipment">
     <div class="container">
-      <p class="section-label">EQUIPMENT CHECK</p>
-      <h2 class="section-title">店舗別 HYROX設備比較</h2>
-      <p class="equipment-lead">どの店舗でどの練習ができるかを確認できます。器具の種類や利用条件もあわせてご確認ください。</p>
+      <h2>店舗の設備を比較</h2>
+      <p class="lead">店舗名を選ぶと、種目ごとの設備や問い合わせ先を確認できます。</p>
       <div class="equipment-legend" aria-label="設備記号の説明">
         <span><strong data-status="same">○</strong> 本番と同じ器具（店舗回答）</span>
         <span><strong data-status="pending">△</strong> 代替設備</span>
@@ -661,22 +650,20 @@
         <span><strong data-status="soon">…</strong> 導入予定</span><span><strong>？</strong> 未確認</span>
       </div>
       <div class="equipment-area-tabs" role="group" aria-label="設備比較のエリアを選択"><button type="button" class="equipment-area-btn active" data-equipment-area="tokyo" aria-pressed="true" aria-controls="equipment-table-wrap">東京</button><button type="button" class="equipment-area-btn" data-equipment-area="kanto" aria-pressed="false" aria-controls="equipment-table-wrap">関東（東京以外）</button><button type="button" class="equipment-area-btn" data-equipment-area="tokai" aria-pressed="false" aria-controls="equipment-table-wrap">東海</button><button type="button" class="equipment-area-btn" data-equipment-area="kansai" aria-pressed="false" aria-controls="equipment-table-wrap">関西</button><button type="button" class="equipment-area-btn" data-equipment-area="kyushu" aria-pressed="false" aria-controls="equipment-table-wrap">九州</button><button type="button" class="equipment-area-btn" data-equipment-area="all" aria-pressed="false" aria-controls="equipment-table-wrap">すべて</button></div><p class="equipment-area-status" id="equipment-area-status" aria-live="polite"></p>
-      <div class="equipment-selection"><p id="equipment-selection-status" role="status" aria-live="polite">表内を横にスクロールして、8種目の対応状況をご確認ください。</p><button type="button" id="equipment-return" hidden>店舗カードへ戻る</button></div>
-      <div id="selected-store" tabindex="-1" hidden></div>
+      <p class="equipment-scroll-hint">表を左右に動かすと全8種目を確認できます。</p>
       <div class="equipment-table-wrap" id="equipment-table-wrap" tabindex="0" role="region" aria-label="店舗別8種目の設備比較（横スクロール）">
-        <div class="equipment-scroll-hint" id="equipment-scroll-hint">→ 横にスクロールできます</div>
         <table class="equipment-table">
           <thead>
             <tr>
               <th scope="col">店舗</th>
-              <th scope="col"><span class="equipment-heading"><img src="assets/hyrox-events/skierg.webp" alt="" loading="lazy"><span>SkiErg</span></span></th>
-              <th scope="col"><span class="equipment-heading"><img src="assets/hyrox-events/sled-push.jpeg" alt="" loading="lazy"><span>Sled Push</span></span></th>
-              <th scope="col"><span class="equipment-heading"><img src="assets/hyrox-events/sled-pull.jpeg" alt="" loading="lazy"><span>Sled Pull</span></span></th>
-              <th scope="col"><span class="equipment-heading"><img src="assets/hyrox-events/burpee-broad-jump.jpg" alt="" loading="lazy"><span>Burpee Broad Jump</span></span></th>
-              <th scope="col"><span class="equipment-heading"><img src="assets/hyrox-events/rowing.jpeg" alt="" loading="lazy"><span>Rowing</span></span></th>
-              <th scope="col"><span class="equipment-heading"><img src="assets/hyrox-events/farmers-carry.jpeg" alt="" loading="lazy"><span>Farmers Carry</span></span></th>
-              <th scope="col"><span class="equipment-heading"><img src="assets/hyrox-events/sandbag-lunges.jpeg" alt="" loading="lazy"><span>Sandbag Lunges</span></span></th>
-              <th scope="col"><span class="equipment-heading"><img src="assets/hyrox-events/wall-balls.jpeg" alt="" loading="lazy"><span>Wall Balls</span></span></th>
+              <th scope="col"><span class="equipment-heading"><img loading="lazy" src="assets/mobile/skierg.webp" alt=""><span>SkiErg</span></span></th>
+              <th scope="col"><span class="equipment-heading"><img loading="lazy" src="assets/mobile/sled-push.webp" alt=""><span>Sled Push</span></span></th>
+              <th scope="col"><span class="equipment-heading"><img loading="lazy" src="assets/mobile/sled-pull.webp" alt=""><span>Sled Pull</span></span></th>
+              <th scope="col"><span class="equipment-heading"><img loading="lazy" src="assets/mobile/burpee-broad-jump.webp" alt=""><span>Burpee Broad Jump</span></span></th>
+              <th scope="col"><span class="equipment-heading"><img loading="lazy" src="assets/mobile/rowing.webp" alt=""><span>Rowing</span></span></th>
+              <th scope="col"><span class="equipment-heading"><img loading="lazy" src="assets/mobile/farmers-carry.webp" alt=""><span>Farmers Carry</span></span></th>
+              <th scope="col"><span class="equipment-heading"><img loading="lazy" src="assets/mobile/sandbag-lunges.webp" alt=""><span>Sandbag Lunges</span></span></th>
+              <th scope="col"><span class="equipment-heading"><img loading="lazy" src="assets/mobile/wall-balls.webp" alt=""><span>Wall Balls</span></span></th>
             </tr>
           </thead>
           <tbody>
@@ -833,39 +820,12 @@
     </div>
   </section>
 
-  <!-- ACCESS MAP -->
-  <section class="access-map" id="access-map">
-    <div class="container">
-      <p class="section-label">ACCESS MAP</p>
-      <h2 class="section-title">アクセスマップ</h2>
-      <p class="access-map-note">地域と店舗を選ぶと、選択した1店舗の地図を表示します。地図はHYROX対応16店舗が対象です。営業時間・HYROX設備の利用可否は、事前に各店舗へお問い合わせください。</p>
-      <div class="map-area-tabs" aria-label="マップ表示エリア">
-        <button type="button" class="map-area-btn active" data-map-area="tokyo">東京</button>
-        <button type="button" class="map-area-btn" data-map-area="kanto">関東（東京以外）</button>
-        <button type="button" class="map-area-btn" data-map-area="tokai">東海</button>
-        <button type="button" class="map-area-btn" data-map-area="kansai">関西</button>
-        <button type="button" class="map-area-btn" data-map-area="kyushu">九州</button>
-      </div>
-      <div class="map-store-buttons" id="map-store-buttons" aria-label="表示する店舗を選択"></div>
-      <div class="google-map-shell">
-        <iframe id="hyrox-store-map" class="hyrox-store-map" title="浜松町東京のGoogleマップ" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      </div>
-      <div class="map-selected-info" aria-live="polite">
-        <h3 id="map-selected-name">浜松町東京</h3>
-        <p id="map-selected-access">JR浜松町駅 北口より徒歩2分</p>
-      </div>
-      <p class="map-fallback-note">地図が表示されない場合は、Google マップで開いてください。</p>
-      <a class="map-external-link" id="map-external-link" href="https://maps.google.com/?q=GOLD%27S+GYM+浜松町東京" target="_blank" rel="noopener">Google マップで開く</a>
-    </div>
-  </section>
-
   <!-- PRICING -->
   <section class="pricing" id="pricing">
     <div class="container">
-      <p class="section-label">MEMBERSHIP</p>
       <h2 class="section-title">通常ジムの月会費</h2>
       <p class="pricing-lead">体験料金やHYROXの追加料金は店舗へお問い合わせください。</p>
-            <select class="pricing-select" aria-label="月会費を確認する店舗" id="pricing-store-select" onchange="showStore(this.value)">
+      <select class="pricing-select" aria-label="月会費を確認する店舗" id="pricing-store-select" onchange="showStore(this.value)">
         <option value="hamamatsucho">浜松町東京</option>
         <option value="ginza">銀座東京</option>
         <option value="harajuku-tokyo">原宿東京</option>
@@ -891,7 +851,6 @@
   <!-- FAQ -->
   <section class="faq" id="faq">
     <div class="container">
-      <p class="section-label">FAQ</p>
       <h2 class="section-title">よくある質問</h2>
       <div class="faq-list">
         <div class="faq-item">
@@ -964,11 +923,8 @@
   <!-- CTA -->
   <section class="cta" id="contact">
     <div class="container">
-      <h2 class="cta-title">まずは一度、HYROXを体感してください。</h2>
-      <p class="cta-desc">走る、押す、引く、運ぶ、投げる。<br>普段のトレーニングとは違う達成感があります。<br><br>初めての方は、利用できる設備や体験内容を各店舗へご相談ください。</p>
-      <div class="cta-buttons">
-        <a href="#stores" class="btn-primary" onclick="smoothTo('stores');return false;">近くの店舗を探す</a>
-      </div>
+      <h2>近くのゴールドジムで、<br>HYROXを始めよう。</h2>
+      <a href="#stores" class="primary"><i data-icon="pin"></i>近くの店舗を探す</a>
     </div>
   </section>
 
@@ -998,12 +954,12 @@
       <button type="button" class="rule-modal-close" onclick="closeRuleModal()" aria-label="閉じる">×</button>
       <div class="rule-modal-grid">
         <div class="rule-modal-main">
-          <p class="section-label">EVENT DETAIL</p>
+          <img id="rule-photo" alt="">
           <h2 id="rule-modal-title"></h2>
           <p id="rule-modal-subtitle" class="rule-modal-subtitle"></p>
           <div class="rule-spec-grid" id="rule-spec-grid"></div>
           <div class="rule-modal-block">
-            <h3>HYROX公式ルール</h3>
+            <h3>動きとルール</h3>
             <ul id="rule-modal-rules"></ul>
           </div>
         </div>
@@ -1011,6 +967,6 @@
     </div>
   </dialog>
 
-  <script src="script.js?v=store-finder"></script>
+  <script src="script.js?v=guide-2"></script>
 </body>
 </html>
