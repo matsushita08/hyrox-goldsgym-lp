@@ -11,14 +11,15 @@ function smoothTo(id) {
 
 
 function showStore(storeId) {
-  document.querySelectorAll('.pricing-table').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
-  const table = document.getElementById('store-' + storeId);
-  if (table) table.classList.add('active');
-  const activeTab = document.querySelector(`.tab-btn[onclick*="'${storeId}'"]`);
-  if (activeTab) { activeTab.classList.add('active'); activeTab.setAttribute('aria-pressed', 'true'); }
-  const select = document.getElementById('pricing-store-select');
-  if (select) select.value = storeId;
+  const card = document.querySelector(`.store-card[data-store-id="${storeId}"]`);
+  const link = card.querySelector('.store-links a[href*="/shop/"]:not([href*="/news/"])').cloneNode(false);
+  const name = card.querySelector('h3 span').textContent;
+  const price = card.dataset.monthly;
+  link.textContent = name + 'の公式料金・入会条件を見る ↗';
+  document.querySelector('#pricing-store-select').value = storeId;
+  const summary = document.createElement('p');
+  summary.textContent = price ? name + '　フルタイム 月額' + price + '円（税込）' : '最新の月会費は公式サイトでご確認ください。';
+  document.querySelector('#monthly').replaceChildren(summary, link);
 }
 
 function syncRaceFlowMobileState() {
@@ -565,11 +566,15 @@ function setupStoreFilters() {
   const badge = document.getElementById('store-count-badge');
   if (!grid || cards.length === 0) return;
 
+  const search = document.getElementById('store-query');
+  const normalize = text => text.normalize('NFKC').toLowerCase().replace(/\s/g, '');
+  const labels = cards.map(card => normalize([...card.querySelectorAll('h3, .store-nearest, .store-addr')].map(el => el.textContent).join('')));
   const applyFilter = (area) => {
+    const query = normalize(search.value);
     let visibleCount = 0;
     let plannedCount = 0;
-    cards.forEach((card) => {
-      const isVisible = area === 'all' || card.dataset.area === area;
+    cards.forEach((card, i) => {
+      const isVisible = (area === 'all' || card.dataset.area === area) && labels[i].includes(query);
       card.classList.toggle('is-hidden', !isVisible);
       if (isVisible) {
         if (card.dataset.storeState === 'planned') plannedCount += 1;
@@ -587,7 +592,9 @@ function setupStoreFilters() {
     const label = activeButton ? activeButton.textContent.trim() : 'この地域';
     document.getElementById('store-results').textContent = `${label}：対応${visibleCount}店舗${plannedCount ? `、HYROX導入予定${plannedCount}店舗` : ''}`;
     document.getElementById('store-empty').hidden = visibleCount + plannedCount > 0;
-    document.getElementById('store-filter-reset').hidden = area === 'all';
+    document.getElementById('store-filter-reset').hidden = area === 'all' && !query;
+    document.querySelector('.store-scroll-controls').hidden = visibleCount < 2;
+    grid.classList.toggle("single", visibleCount === 1);
     grid.dispatchEvent(new Event('storefilterchange'));
     grid.scrollTo({ left: 0, behavior: 'instant' });
     buildStoreDots();
@@ -597,7 +604,8 @@ function setupStoreFilters() {
     button.addEventListener('click', () => applyFilter(button.dataset.areaFilter));
   });
 
-  document.querySelectorAll('#store-filter-reset, [data-store-reset]').forEach(button => button.addEventListener('click', () => { applyFilter('all'); document.querySelector('[data-area-filter="all"]').focus({ preventScroll: true }); }));
+  document.querySelectorAll('#store-filter-reset, [data-store-reset]').forEach(button => button.addEventListener('click', () => { search.value = ''; applyFilter('all'); document.querySelector('[data-area-filter="all"]').focus({ preventScroll: true }); }));
+  search.addEventListener('input', () => applyFilter(document.querySelector('.store-filter-btn.active').dataset.areaFilter));
   applyFilter('all');
 }
 
@@ -716,52 +724,6 @@ document.addEventListener('DOMContentLoaded', () => {
   dialog.addEventListener('close', () => trigger.focus({ preventScroll: true }));
 })();
 
-// Native feature carousel. Keyboard steps are instant; touch keeps browser momentum.
-(() => {
-  const track = document.getElementById('why-slides');
-  if (!track) return;
-  const slides = [...track.querySelectorAll('.why-card')];
-  const controls = document.querySelector('.why-controls');
-  const prev = controls.querySelector('[data-why-prev]');
-  const next = controls.querySelector('[data-why-next]');
-  const dots = [...controls.querySelectorAll('[data-why-index]')];
-  let current = 0;
-  let target = 0;
-  let frame;
-  slides.forEach((slide, i) => {
-    slide.setAttribute('role', 'group');
-    slide.setAttribute('aria-roledescription', 'スライド');
-    slide.setAttribute('aria-label', `${i + 1} / ${slides.length}`);
-  });
-  const offset = i => slides[i].getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft;
-  function update() {
-    current = slides.reduce((best, _, i) => Math.abs(track.scrollLeft - offset(i)) < Math.abs(track.scrollLeft - offset(best)) ? i : best, 0);
-    prev.setAttribute('aria-disabled', String(current === 0));
-    next.setAttribute('aria-disabled', String(current === slides.length - 1));
-    dots.forEach((dot, i) => { if (i === current) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current'); });
-    controls.querySelector('.why-position').textContent = `${current + 1} / ${slides.length}`;
-  }
-  function go(i, keyboard = false) {
-    target = Math.max(0, Math.min(slides.length - 1, i));
-    current = target;
-    track.scrollTo({ left: offset(target), behavior: keyboard || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-  }
-  prev.addEventListener('click', event => go(current - 1, event.detail === 0));
-  next.addEventListener('click', event => go(current + 1, event.detail === 0));
-  dots.forEach((dot, i) => dot.addEventListener('click', event => go(i, event.detail === 0)));
-  track.addEventListener('keydown', event => {
-    const keys = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: slides.length - 1 };
-    if (!(event.key in keys)) return;
-    event.preventDefault();
-    go(keys[event.key], true);
-  });
-  track.addEventListener('scroll', () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(update); }, { passive: true });
-  track.addEventListener('pointerdown', () => { target = current; }, { passive: true });
-  new ResizeObserver(() => go(current, true)).observe(track);
-  controls.hidden = false;
-  update();
-})();
-
 // Store-to-comparison navigation preserves the origin and returns keyboard focus.
 (() => {
   let origin;
@@ -794,8 +756,23 @@ document.addEventListener('DOMContentLoaded', () => {
       status.textContent = `${row.querySelector('th').textContent.trim()}の設備・利用条件`;
       back.hidden = false;
       wrap.scrollLeft = 0;
-      row.scrollIntoView({ block: 'center', inline: 'nearest', behavior: event.detail === 0 || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-      row.focus({ preventScroll: true });
+      showStore(storeId);
+      const panel = document.getElementById('selected-store');
+      const card = link.closest('.store-card');
+      const title = document.createElement('h3');
+      title.textContent = row.querySelector('th').textContent + 'の設備・利用条件';
+      const list = document.createElement('ul');
+      [...row.cells].slice(1).forEach((cell, i) => {
+        const entry = document.createElement('li');
+        entry.textContent = eventNames[i] + '　' + cell.querySelector('.equipment-status-label').textContent;
+        entry.dataset.status = cell.dataset.status;
+        list.append(entry);
+      });
+      panel.replaceChildren(title, list, card.querySelector('.conditions').cloneNode(true), card.querySelector('.contact-options').cloneNode(true));
+      panel.hidden = false;
+      wrap.scrollTop = row.offsetTop - row.closest('table').tHead.offsetHeight;
+      panel.focus({preventScroll:true});
+      panel.scrollIntoView({block:'start'});
     });
   });
   back.addEventListener('click', () => {
@@ -855,8 +832,40 @@ function setEquipmentArea(area) {
 document.querySelectorAll('[data-equipment-area]').forEach(button => {
   button.addEventListener('click', () => {
     setEquipmentArea(button.dataset.equipmentArea);
+    document.getElementById('selected-store').hidden = true;
+    document.getElementById('equipment-return').hidden = true;
     document.querySelectorAll('.equipment-table tr.is-selected').forEach(row => row.classList.remove('is-selected'));
     document.getElementById('equipment-selection-status').textContent = '表内を横にスクロールして、8種目の対応状況をご確認ください。';
   });
 });
 document.addEventListener('DOMContentLoaded', () => setEquipmentArea('tokyo'));
+
+// Keep cards and the selected-store panel in sync with the comparison table.
+const eventNames = ['スキーエルゴ', 'スレッドプッシュ', 'スレッドプル', 'バーピーブロードジャンプ', 'ローイング', 'ファーマーズキャリー', 'サンドバッグランジ', 'ウォールボール'];
+document.querySelectorAll('.store-card').forEach(card => {
+  const row = document.querySelector(`.equipment-table tr[data-store-id="${card.dataset.storeId}"]`);
+  const primary = card.querySelector('.store-primary');
+  const summary = document.createElement('div');
+  summary.className = 'practice';
+  for (const [status, label] of [['same','できる種目'], ['pending','代替設備で練習']]) {
+    const names = eventNames.filter((name, i) => row.cells[i + 1].dataset.status === status);
+    if (!names.length) continue;
+    const heading = document.createElement('strong');
+    heading.textContent = label;
+    summary.append(heading, names.join('、'));
+  }
+  const conditions = document.createElement('p');
+  conditions.className = 'conditions';
+  conditions.textContent = '利用条件｜スクール・イベント時は利用制限あり。時間・予約の要否・追加料金は店舗にご確認ください。';
+  const slot = card.querySelector('.store-condition-slot');
+  (slot || primary).before(summary, conditions);
+  const actions = document.createElement('div');
+  actions.className = 'contact-options';
+  const phone = card.querySelector('.store-phone');
+  phone.textContent = 'HYROXの利用を電話で相談　' + phone.textContent.replace('TEL ', '');
+  actions.append(phone);
+  const trial = card.querySelector('a[href*="/kengaku/"]');
+  if (trial) actions.append(trial);
+  primary.after(actions);
+});
+showStore(document.getElementById('pricing-store-select').value);

@@ -3059,3 +3059,102 @@ button:not(:disabled):active, .btn-primary:active, .store-primary:active { filte
 }
 
 .store-use-note { color: #ddd; font-size: .8rem; line-height: 1.7; margin: 8px 0 14px; }
+
+/* Store finder */
+.hero { min-height:0; padding:150px 24px 76px; background:#090909 }
+.hero::before { display:none }
+.hero-photo { position:absolute; top:68px; right:0; height:calc(100% - 68px); width:68%; object-fit:cover; object-position:50% 32% }
+.hero-overlay { background:linear-gradient(90deg,#090909 32%,transparent 68%),linear-gradient(0deg,#090909,transparent 26%) }
+.hero-content { width:100%; max-width:1152px; text-align:left; padding:0 }
+.club { display:flex; align-items:center; gap:12px; color:var(--gold); font:600 17px Oswald,sans-serif; letter-spacing:2px }
+.club:before { content:""; width:38px; height:3px; background:currentColor }
+.hero h1 { color:white; font:700 clamp(88px,10vw,146px)/1.12 Oswald,sans-serif; letter-spacing:-.04em; margin:10px 0 18px }
+.hero h1 span { display:block; font:900 clamp(26px,2.45vw,38px)/1.45 'Noto Sans JP',sans-serif; letter-spacing:.01em; margin-top:12px }
+.intro { font-size:18px; line-height:1.8; color:#eee }
+.finder-link { display:flex; align-items:center; justify-content:space-between; background:var(--gold); color:#080808; width:min(100%,350px); font-size:18px; font-weight:900; padding:0 24px; min-height:60px; margin-top:28px; text-decoration:none; border-radius:8px }
+.finder-link span { font-size:24px }
+.finder-link:hover { background:white }
+.stores { background:#101010; padding:44px 0; border-top:1px solid #333; scroll-margin-top:72px }
+.finder-heading { display:flex; align-items:center; gap:18px; margin-bottom:20px }
+.finder-heading h2 { color:#fff; font-size:32px; font-weight:900 }
+#store-count-badge { font-size:14px; color:var(--gold); font-weight:bold }
+.search-box { display:flex; align-items:center; gap:12px; background:white; padding:0 16px; border-radius:8px; color:#151515; margin-bottom:16px }
+.search-box:focus-within { outline:3px solid var(--gold); outline-offset:3px }
+.search-box input { min-width:0; width:100%; font:inherit; font-size:16px; height:54px; border:none; outline:none; color:#111; background:white }
+.store-filter-tabs { justify-content:flex-start }
+.store-filter-tabs .store-filter-btn { border:1px solid #555; border-radius:6px; flex:1; white-space:nowrap }
+.store-filter-tabs .active { border-color:var(--gold) }
+.store-filter-feedback { margin:0; min-height:0 }
+#store-results { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+.store-info { text-align:left; padding:18px }
+.store-card .store-img { width:100%; height:155px; object-fit:cover }
+.store-info h3 { margin:0 0 8px }
+.practice,.conditions { font-size:14px; line-height:1.65; color:#fff; margin-bottom:12px }
+.practice strong { display:block; color:var(--gold); margin-top:8px }
+.conditions { border-top:1px solid #555; padding-top:10px; color:#ddd }
+.contact-options { display:grid; gap:6px; margin-top:8px }
+.contact-options .store-phone,.contact-options .store-btn { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; min-height:46px; width:100%; color:#fff; font-size:14px; margin:0; padding:6px; background:transparent; line-height:1.55; font-weight:bold; border:1px solid #777; border-radius:8px; text-align:center; text-decoration:none; white-space:normal }
+.contact-options .store-btn span { font-size:13px; font-weight:500 }
+.contact-options a:hover { border-color:var(--gold) }
+.equipment-selection { position:static }
+#selected-store { max-width:860px; margin:16px auto 24px; padding:24px; color:white; background:#151515; border-radius:12px; text-align:left; scroll-margin-top:92px }
+#selected-store h3 { font-size:21px; color:var(--gold) }
+#selected-store ul { list-style:none; display:grid; grid-template-columns:repeat(2,1fr); gap:6px; font-size:14px; padding:0; margin:14px 0 }
+#selected-store li { padding:8px; background:#292929 }
+#selected-store li[data-status=none] { color:#bbb }
+#selected-store li[data-status=pending] { color:var(--gold) }
+#selected-store .store-phone { background:var(--gold); color:black }
+#pricing-store-select { display:block; width:min(100%,460px); margin:24px auto; font-size:16px }
+#monthly { text-align:center; color:#111; line-height:2 }
+#monthly a { color:#111; text-decoration:underline; background:none; white-space:normal }
+.why-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); overflow:visible }
+.why-grid .why-card { width:100%; min-width:0; max-width:none }
+@media(max-width:768px) {
+ .hero { padding:241px 20px 32px }
+ .hero-photo { top:60px; height:310px; width:100%; object-position:50% 18% }
+ .hero-overlay { background:linear-gradient(0deg,#090909 calc(100% - 375px),transparent calc(100% - 140px)) }
+ .club { font-size:13px; letter-spacing:1.5px }
+ .hero h1 { font-size:78px; margin:4px 0 12px }
+ .hero h1 span { font-size:clamp(21px,6vw,28px); margin-top:6px }
+ .intro { font-size:clamp(14px,4vw,17px) }
+ .finder-link { margin-top:20px; min-height:54px; font-size:16px; width:100% }
+ .stores { padding:24px 0 }
+ .finder-heading { margin-bottom:14px }
+ .finder-heading h2 { font-size:24px }
+ .store-filter-tabs .store-filter-btn { font-size:12px; padding:6px 1px; white-space:normal }
+ .search-box { padding:0 10px; gap:6px }
+ .search-box input { height:48px }
+ .store-scroll-controls { align-items:center }
+ .store-scroll-actions { gap:6px }
+ #store-scroll-position { min-width:48px }
+ #store-scroll-help { max-width:45%; font-size:12px }
+ #selected-store { padding:16px }
+ #selected-store h3 { font-size:18px }
+ #selected-store ul,.why-grid { grid-template-columns:minmax(0,1fr) }
+ #selected-store li { font-size:13px; padding:4px }
+}
+section.stores { padding-block:clamp(26px,3vw,48px) }
+.store-card { scroll-margin-top:82px }
+@media(min-width:769px) {
+  .stores-grid.single .store-card { display:grid; grid-template-columns:42% 1fr; flex-basis:100% }
+  .stores-grid.single .store-card.is-hidden { display:none }
+  .stores-grid.single .store-img { height:100%; min-height:0; max-height:660px }
+  .stores-grid.single .store-info { padding:24px }
+}
+@media(max-width:1050px) {
+ .race-overview-table-wrap { overflow:visible; border:0 }
+ .race-overview-table, .race-overview-table tbody { display:block; width:100%; min-width:0 }
+ .race-overview-table thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+ .race-overview-table tbody tr { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin-bottom:14px; border:1px solid #655e27 }
+ .race-overview-table tbody tr td:nth-child(n) { position:static; width:auto; max-width:none; min-width:0; padding:8px 3px; text-align:center; font-size:13px; overflow-wrap:anywhere; white-space:normal; box-shadow:none }
+ .race-overview-table tbody tr td:first-child { display:none }
+ .race-overview-table tbody tr td:nth-child(2) { grid-column:span 2; color:var(--gold) }
+ .race-overview-table tbody tr td:last-child { grid-column:1/-1 }
+ .race-overview-table td::before { display:block; color:#ccc; font-weight:400 }
+ .race-overview-table td:nth-child(4)::before { content:"Women" }
+ .race-overview-table td:nth-child(5)::before { content:"Men" }
+ .race-overview-table td:nth-child(6)::before { content:"PRO" }
+}
+@media(max-width:1050px) {
+ .race-overview-table thead tr, .race-overview-table thead tr th:nth-child(n) { display:block; width:1px; min-width:0; padding:0; overflow:hidden }
+}
