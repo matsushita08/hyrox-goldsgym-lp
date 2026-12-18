@@ -1,16 +1,4 @@
-// Always start new visits at the hero, even if an old section hash remains in the URL.
-if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-
-function resetInitialScroll() {
-  if (window.location.hash) {
-    history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
-  }
-  window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-}
-
-window.addEventListener('DOMContentLoaded', resetInitialScroll, { once: true });
-window.addEventListener('load', resetInitialScroll, { once: true });
-
+// Native anchors and browser scroll restoration preserve the visitor's place.
 // header scroll effect
 window.addEventListener('scroll', () => {
   document.getElementById('site-header').classList.toggle('scrolled', window.scrollY > 40);
@@ -18,17 +6,17 @@ window.addEventListener('scroll', () => {
 
 function smoothTo(id) {
   const el = document.getElementById(id);
-  if (el) el.scrollIntoView({ behavior: 'smooth' });
+  if (el) { el.tabIndex = -1; el.focus({ preventScroll: true }); el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); history.replaceState(null, '', '#' + id); }
 }
 
 
 function showStore(storeId) {
   document.querySelectorAll('.pricing-table').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
   const table = document.getElementById('store-' + storeId);
   if (table) table.classList.add('active');
   const activeTab = document.querySelector(`.tab-btn[onclick*="'${storeId}'"]`);
-  if (activeTab) activeTab.classList.add('active');
+  if (activeTab) { activeTab.classList.add('active'); activeTab.setAttribute('aria-pressed', 'true'); }
   const select = document.getElementById('pricing-store-select');
   if (select) select.value = storeId;
 }
@@ -51,6 +39,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 function toggleFaq(btn) {
   btn.classList.toggle('open');
+  btn.setAttribute('aria-expanded', String(btn.classList.contains('open')));
   const answer = btn.nextElementSibling;
   answer.classList.toggle('open');
 }
@@ -61,6 +50,7 @@ function openLightbox(src, alt) {
   image.src = src;
   image.alt = alt || '';
   lightbox.classList.add('open');
+  if (!lightbox.open) lightbox.showModal();
   document.body.style.overflow = 'hidden';
 }
 
@@ -68,6 +58,7 @@ function closeLightbox() {
   const lightbox = document.getElementById('lightbox');
   const image = document.getElementById('lightbox-img');
   lightbox.classList.remove('open');
+  if (lightbox.open) lightbox.close();
   image.src = '';
   image.alt = '';
   document.body.style.overflow = '';
@@ -284,7 +275,7 @@ function openRuleModal(ruleId) {
 
   const modal = document.getElementById('rule-modal');
   modal.classList.add('open');
-  modal.setAttribute('aria-hidden', 'false');
+  if (!modal.open) modal.showModal();
   document.body.style.overflow = 'hidden';
 }
 
@@ -292,29 +283,31 @@ function closeRuleModal() {
   const modal = document.getElementById('rule-modal');
   if (!modal) return;
   modal.classList.remove('open');
-  modal.setAttribute('aria-hidden', 'true');
+  if (modal.open) modal.close();
   document.body.style.overflow = '';
 }
 
 const officialStoreOrder = [
-  '浜松町東京店',
-  '銀座東京店',
-  '原宿東京店',
+  '浜松町東京',
+  '銀座東京',
+  '原宿東京',
   '原宿ANNEX',
-  '東陽町スーパーセンター店',
-  '浦安千葉店',
-  '千葉ニュータウン店',
-  '幕張ベイパークアリーナ店',
-  '前橋インター店',
-  'さいたまアリーナ店',
-  '橿原奈良店',
-  'コマーシャルモール博多店'
+  '東陽町スーパーセンター',
+  '浦安千葉',
+  '千葉ニュータウン',
+  '幕張ベイパークアリーナ',
+  '前橋インター',
+  'さいたまスーパーアリーナ',
+  '浜松静岡',
+  '橿原奈良',
+  'コマーシャルモール博多',
+  '津田沼千葉'
 ];
 
 const STORES = [
   {
     id: 'hamamatsucho',
-    name: '浜松町東京店',
+    name: '浜松町東京',
     area: 'tokyo',
     lat: 35.6571,
     lng: 139.7560,
@@ -324,7 +317,7 @@ const STORES = [
   },
   {
     id: 'ginza',
-    name: '銀座東京店',
+    name: '銀座東京',
     area: 'tokyo',
     lat: 35.6747,
     lng: 139.7668,
@@ -334,7 +327,7 @@ const STORES = [
   },
   {
     id: 'harajuku-tokyo',
-    name: '原宿東京店',
+    name: '原宿東京',
     area: 'tokyo',
     lat: 35.6686494,
     lng: 139.7044101,
@@ -354,7 +347,7 @@ const STORES = [
   },
   {
     id: 'toyocho',
-    name: '東陽町スーパーセンター店',
+    name: '東陽町スーパーセンター',
     area: 'tokyo',
     lat: 35.6693,
     lng: 139.8174,
@@ -364,7 +357,7 @@ const STORES = [
   },
   {
     id: 'urayasu',
-    name: '浦安千葉店',
+    name: '浦安千葉',
     area: 'kanto',
     lat: 35.6657,
     lng: 139.8930,
@@ -374,27 +367,27 @@ const STORES = [
   },
   {
     id: 'makuhari',
-    name: '幕張ベイパークアリーナ店',
+    name: '幕張ベイパークアリーナ',
     area: 'kanto',
     lat: 35.6497,
     lng: 140.0417,
-    access: 'JR京葉線 海浜幕張駅 北口 徒歩13分',
+    access: 'JR京葉線 海浜幕張駅 北口 徒歩13分／バス「ZOZOPARK」停留所 徒歩3分',
     gmapUrl: 'https://maps.google.com/?q=GOLD%27S+GYM+幕張ベイパークアリーナ',
     embedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3242.251101346973!2d140.0498385!3d35.6461846!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x602283f7b1a10e5d%3A0x2de05bff7b9a1b83!2z44K044O844Or44OJ44K444OgIOW5leW8teODmeOCpOODkeODvOOCr-OCouODquODvOODiuW6lw!5e0!3m2!1sja!2sjp!4v1792741169215!5m2!1sja!2sjp"
   },
   {
     id: 'chiba',
-    name: '千葉ニュータウン店',
+    name: '千葉ニュータウン',
     area: 'kanto',
     lat: 35.8005,
     lng: 140.1144,
-    access: '北総線 千葉ニュータウン中央駅 徒歩1分',
-    gmapUrl: 'https://maps.google.com/?q=GOLD%27S+GYM+千葉ニュータウン+千葉県印西市',
+    access: '北総線 千葉ニュータウン中央駅 南口 徒歩1分',
+    gmapUrl: 'https://www.google.com/maps/search/?api=1&query=Gold%27s%20Gym%20Chiba%20Newtown&query_place_id=ChIJ3_aF8dN9ImARRJ0d4VgiUS8',
     embedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3236.0462371405865!2d140.11714220000002!3d35.7987982!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60227dd3f185f6df%3A0x2f512258e11d9d44!2z44K044O844Or44OJ44K444OgIOWNg-iRieODi-ODpeODvOOCv-OCpuODsw!5e0!3m2!1sja!2sjp!4v1792741165429!5m2!1sja!2sjp"
   },
   {
     id: 'saitama',
-    name: 'さいたまアリーナ店',
+    name: 'さいたまスーパーアリーナ',
     area: 'kanto',
     lat: 35.8948,
     lng: 139.6315,
@@ -404,7 +397,7 @@ const STORES = [
   },
   {
     id: 'maebashi',
-    name: '前橋インター店',
+    name: '前橋インター',
     area: 'kanto',
     lat: 36.3816,
     lng: 139.0220,
@@ -414,22 +407,62 @@ const STORES = [
   },
   {
     id: 'kashihara',
-    name: '橿原奈良店',
+    name: '橿原奈良',
     area: 'kansai',
     lat: 34.5293036,
     lng: 135.7965698,
-    access: '近鉄京都線 新ノ口駅より徒歩約7分',
+    access: '近鉄橿原線 新ノ口駅より徒歩約7分',
     gmapUrl: 'https://maps.google.com/?q=GOLD%27S+GYM+橿原奈良+奈良県橿原市十市町1222-1',
     embedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3286.956154764606!2d135.79658089999998!3d34.529338800000005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60013381cb9a2ef5%3A0x903e9043547e0ddf!2z44K044O844Or44OJ44K444Og5qm_5Y6f5aWI6Imv!5e0!3m2!1sja!2sjp!4v1792741180759!5m2!1sja!2sjp"
   },
   {
     "id": "hakata",
-    "name": "コマーシャルモール博多店",
+    "name": "コマーシャルモール博多",
     "area": "kyushu",
     "access": "JR竹下駅より徒歩18分／西鉄バス「東光寺北口」降車 徒歩2分",
     "gmapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%B4%E3%83%BC%E3%83%AB%E3%83%89%E3%82%B8%E3%83%A0%E3%82%B3%E3%83%9E%E3%83%BC%E3%82%B7%E3%83%A3%E3%83%AB%E3%83%A2%E3%83%BC%E3%83%AB%E5%8D%9A%E5%A4%9A",
     "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3324.100437686806!2d130.4361935!3d33.5767414!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3541904c23f4a6e3%3A0x2be72f508adf3004!2z44K044O844Or44OJ44K444OgIOOCs-ODnuODvOOCt-ODo-ODq-ODouODvOODq-WNmuWkmg!5e0!3m2!1sja!2sjp!4v1792744737975!5m2!1sja!2sjp"
-  }
+  },
+  {
+    "id": "hamamatsu",
+    "name": "浜松静岡",
+    "area": "tokai",
+    "lat": 34.705089,
+    "lng": 137.730321,
+    "access": "JR浜松駅より徒歩7分／静岡県浜松市中央区鍛冶町100-1 ZAZACITY浜松中央館 2F",
+    "gmapUrl": "https://maps.app.goo.gl/UBzpN33vt66QjQ4q6",
+    "embedUrl": "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3280.003605559749!2d137.730321!3d34.705089!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x601adf8486761175%3A0x99f2ee384c003bdd!2z44K044O844Or44OJ44K444Og5rWc5p2-6Z2Z5bKh!5e0!3m2!1sja!2sjp!4v1791264399589!5m2!1sja!2sjp"
+  },
+  {
+    "id": "tsudanuma",
+    "name": "津田沼千葉",
+    "area": "kanto",
+    "lat": 35.6830105,
+    "lng": 140.0243785,
+    "access": "京成津田沼駅より徒歩2分／千葉県習志野市津田沼5-12-4 NARASHINO CREST 地下1階",
+    "gmapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%B4%E3%83%BC%E3%83%AB%E3%83%89%E3%82%B8%E3%83%A0%E6%B4%A5%E7%94%B0%E6%B2%BC%E5%8D%83%E8%91%89",
+    "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3240.755961913465!2d140.02437849999998!3d35.6830105!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6022802c04f86bdd%3A0x28a304d5d2770da1!2z44K044O844Or44OJ44K444OgIOa0peeUsOayvOWNg-iRiQ!5e0!3m2!1sja!2sjp!4v1791266887266!5m2!1sja!2sjp"
+  },
+  {
+    "id": "minamifunabashi",
+    "name": "南船橋千葉",
+    "area": "kanto",
+    "lat": 35.6875495,
+    "lng": 139.9938278,
+    "access": "JR南船橋駅より徒歩約10分／京成船橋競馬場駅より徒歩約5分",
+    "gmapUrl": "https://maps.app.goo.gl/jrv64QJYb6ewbApj6",
+    "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3240.571584852912!2d139.9938278!3d35.687549499999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60187fc12cb002bb:0x5dfafdab0d014319!2z44K044O844Or44OJ44K444OgIOWNl-iIueapi-WNg-iRiQ!5e0!3m2!1sja!2sjp!4v1791267059070!5m2!1sja!2sjp"
+  },
+{
+  "id": "totsuka",
+  "name": "戸塚神奈川",
+  "area": "kanto",
+  "lat": 35.4014617,
+  "lng": 139.5347614,
+  "access": "JR・市営地下鉄ブルーライン 戸塚駅より徒歩1分／JR地下改札から直結",
+  "gmapUrl": "https://maps.app.goo.gl/SkBcdKYiKuV93JvH9",
+  "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3252.1528489537136!2d139.5347614!3d35.4014617!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60185a84ebec6e17:0xbbe180d04a86b88c!2z44K044O844Or44OJ44K444OgIOaIuOWhmuelnuWliOW3nQ!5e0!3m2!1sja!2sjp!4v1791267466053!5m2!1sja!2sjp"
+}
 ];
 
 let mapArea = 'tokyo';
@@ -496,7 +529,7 @@ function focusStoreMap(storeId) {
 function openStoreMap(storeId) {
   focusStoreMap(storeId);
   const section = document.getElementById('access-map');
-  if (section) section.scrollIntoView({ behavior: 'smooth' });
+  if (section) section.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
 }
 
 function setupLazyMap() {
@@ -534,16 +567,29 @@ function setupStoreFilters() {
 
   const applyFilter = (area) => {
     let visibleCount = 0;
+    let plannedCount = 0;
     cards.forEach((card) => {
       const isVisible = area === 'all' || card.dataset.area === area;
       card.classList.toggle('is-hidden', !isVisible);
-      if (isVisible) visibleCount += 1;
+      if (isVisible) {
+        if (card.dataset.storeState === 'planned') plannedCount += 1;
+        else visibleCount += 1;
+      }
     });
     document.querySelectorAll('.store-filter-btn').forEach(button => {
       button.classList.toggle('active', button.dataset.areaFilter === area);
+      button.setAttribute('aria-pressed', String(button.dataset.areaFilter === area));
     });
-    if (badge) badge.textContent = area === 'all' ? `全${cards.length}店舗` : `${visibleCount}店舗`;
-    grid.scrollTo({ left: 0, behavior: 'smooth' });
+    if (badge) badge.textContent = `対応${visibleCount}店舗`;
+    const plannedBadge = document.getElementById('store-planned-badge');
+    if (plannedBadge) { plannedBadge.textContent = `HYROX導入予定${plannedCount}店舗`; plannedBadge.hidden = plannedCount === 0; }
+    const activeButton = document.querySelector(`.store-filter-btn[data-area-filter="${area}"]`);
+    const label = activeButton ? activeButton.textContent.trim() : 'この地域';
+    document.getElementById('store-results').textContent = `${label}：対応${visibleCount}店舗${plannedCount ? `、HYROX導入予定${plannedCount}店舗` : ''}`;
+    document.getElementById('store-empty').hidden = visibleCount + plannedCount > 0;
+    document.getElementById('store-filter-reset').hidden = area === 'all';
+    grid.dispatchEvent(new Event('storefilterchange'));
+    grid.scrollTo({ left: 0, behavior: 'instant' });
     buildStoreDots();
   };
 
@@ -551,29 +597,59 @@ function setupStoreFilters() {
     button.addEventListener('click', () => applyFilter(button.dataset.areaFilter));
   });
 
-  buildStoreDots();
+  document.querySelectorAll('#store-filter-reset, [data-store-reset]').forEach(button => button.addEventListener('click', () => { applyFilter('all'); document.querySelector('[data-area-filter="all"]').focus({ preventScroll: true }); }));
+  applyFilter('all');
 }
 
 function buildStoreDots() {
   const grid = document.querySelector('.stores-grid');
-  const dots = document.getElementById('store-carousel-dots');
-  if (!grid || !dots) return;
-  const visibleCards = Array.from(grid.querySelectorAll('.store-card:not(.is-hidden)'));
-  dots.innerHTML = visibleCards.map((_, index) => (
-    `<span class="store-carousel-dot${index === 0 ? ' active' : ''}"></span>`
-  )).join('');
-
-  if (!window.matchMedia('(max-width: 768px)').matches) return;
-  const dotItems = Array.from(dots.children);
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      const index = visibleCards.indexOf(entry.target);
-      dotItems.forEach((dot, dotIndex) => dot.classList.toggle('active', dotIndex === index));
+  if (!grid) return;
+  const prev = document.getElementById('store-scroll-prev');
+  const next = document.getElementById('store-scroll-next');
+  const position = document.getElementById('store-scroll-position');
+  let intended = 0, pending = false;
+  const visible = () => [...grid.querySelectorAll('.store-card:not(.is-hidden)')];
+  const start = card => card.getBoundingClientRect().left - grid.getBoundingClientRect().left + grid.scrollLeft;
+  const update = () => {
+    const cards = visible();
+    const max = Math.max(0, grid.scrollWidth - grid.clientWidth);
+    prev.disabled = grid.scrollLeft <= 2;
+    next.disabled = grid.scrollLeft >= max - 2;
+    const bounds = grid.getBoundingClientRect();
+    const indices = cards.map((card, i) => ({r: card.getBoundingClientRect(), i})).filter(({r}) => Math.min(r.right, bounds.right) - Math.max(r.left, bounds.left) > Math.min(r.width / 2, 40)).map(x => x.i);
+    const first = indices[0] ?? 0, last = indices.at(-1) ?? first;
+    const singleCard = matchMedia('(max-width: 768px)').matches;
+    const nearest = cards.reduce((best, card, i) => Math.abs(start(card) - grid.scrollLeft) < Math.abs(start(cards[best]) - grid.scrollLeft) ? i : best, 0);
+    position.textContent = cards.length ? (singleCard ? `${nearest + 1} / ${cards.length}` : `${first + 1}${last > first ? '–' + (last + 1) : ''} / ${cards.length}`) : '0店舗';
+    if (Math.abs(grid.scrollLeft - intended) < 2) pending = false;
+  };
+  const move = direction => {
+    const cards = visible();
+    const x = pending ? intended : grid.scrollLeft;
+    const target = direction > 0 ? cards.find(card => start(card) > x + 8) : [...cards].reverse().find(card => start(card) < x - 8);
+    if (target) { intended = Math.max(0, Math.min(start(target), grid.scrollWidth - grid.clientWidth)); pending = true; grid.scrollTo({left: intended, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'}); }
+  };
+  if (!grid.dataset.scrollReady) {
+    grid.dataset.scrollReady = 'true';
+    prev.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    grid.addEventListener('scroll', update, {passive: true});
+    ['pointerdown','wheel','scrollend','storefilterchange'].forEach(type => grid.addEventListener(type, () => { pending = false; }, {passive: true}));
+    grid.addEventListener('keydown', event => {
+      if (event.target !== grid) return;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); move(event.key === 'ArrowRight' ? 1 : -1); }
+      if (event.key === 'Home' || event.key === 'End') { event.preventDefault(); grid.scrollTo({left: event.key === 'Home' ? 0 : grid.scrollWidth, behavior: 'instant'}); }
     });
-  }, { root: grid, threshold: 0.62 });
-
-  visibleCards.forEach(card => observer.observe(card));
+    grid.addEventListener('focusin', event => {
+      if (event.target === grid) return;
+      const card = event.target.closest('.store-card');
+      if (!card) return;
+      const rect = card.getBoundingClientRect(), bounds = grid.getBoundingClientRect();
+      if (rect.left < bounds.left || rect.right > bounds.right) grid.scrollTo({left: start(card), behavior: 'instant'});
+    });
+    new ResizeObserver(update).observe(grid);
+  }
+  requestAnimationFrame(update);
 }
 
 function setupEquipmentScrollHint() {
@@ -596,8 +672,12 @@ document.addEventListener('DOMContentLoaded', () => {
     'store-order-makuhari',
     'store-order-maebashi',
     'store-order-saitama',
+    'store-order-hamamatsu',
     'store-order-kashihara',
-    'store-order-hakata'
+    'store-order-hakata',
+    'store-order-tsudanuma',
+    'store-order-minamifunabashi',
+    'store-order-totsuka'
   ];
 
   document.querySelectorAll('.stores-grid, .map-grid').forEach((container) => {
@@ -609,7 +689,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const tableBody = document.querySelector('.equipment-table tbody');
   if (tableBody) {
-    const storeOrder = ['hamamatsucho', 'ginza', 'harajuku-tokyo', 'harajuku-annex', 'toyocho', 'urayasu', 'chiba', 'makuhari', 'maebashi', 'saitama', 'kashihara', 'hakata'];
+    const storeOrder = ['hamamatsucho', 'ginza', 'harajuku-tokyo', 'harajuku-annex', 'toyocho', 'urayasu', 'chiba', 'makuhari', 'maebashi', 'saitama', 'hamamatsu', 'kashihara', 'hakata', 'tsudanuma', 'minamifunabashi', 'totsuka'];
     storeOrder.forEach((storeId) => {
       const row = tableBody.querySelector(`tr[data-store-id="${storeId}"]`);
       if (row) tableBody.appendChild(row);
@@ -635,3 +715,148 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   dialog.addEventListener('close', () => trigger.focus({ preventScroll: true }));
 })();
+
+// Native feature carousel. Keyboard steps are instant; touch keeps browser momentum.
+(() => {
+  const track = document.getElementById('why-slides');
+  if (!track) return;
+  const slides = [...track.querySelectorAll('.why-card')];
+  const controls = document.querySelector('.why-controls');
+  const prev = controls.querySelector('[data-why-prev]');
+  const next = controls.querySelector('[data-why-next]');
+  const dots = [...controls.querySelectorAll('[data-why-index]')];
+  let current = 0;
+  let target = 0;
+  let frame;
+  slides.forEach((slide, i) => {
+    slide.setAttribute('role', 'group');
+    slide.setAttribute('aria-roledescription', 'スライド');
+    slide.setAttribute('aria-label', `${i + 1} / ${slides.length}`);
+  });
+  const offset = i => slides[i].getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft;
+  function update() {
+    current = slides.reduce((best, _, i) => Math.abs(track.scrollLeft - offset(i)) < Math.abs(track.scrollLeft - offset(best)) ? i : best, 0);
+    prev.setAttribute('aria-disabled', String(current === 0));
+    next.setAttribute('aria-disabled', String(current === slides.length - 1));
+    dots.forEach((dot, i) => { if (i === current) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current'); });
+    controls.querySelector('.why-position').textContent = `${current + 1} / ${slides.length}`;
+  }
+  function go(i, keyboard = false) {
+    target = Math.max(0, Math.min(slides.length - 1, i));
+    current = target;
+    track.scrollTo({ left: offset(target), behavior: keyboard || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  }
+  prev.addEventListener('click', event => go(current - 1, event.detail === 0));
+  next.addEventListener('click', event => go(current + 1, event.detail === 0));
+  dots.forEach((dot, i) => dot.addEventListener('click', event => go(i, event.detail === 0)));
+  track.addEventListener('keydown', event => {
+    const keys = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: slides.length - 1 };
+    if (!(event.key in keys)) return;
+    event.preventDefault();
+    go(keys[event.key], true);
+  });
+  track.addEventListener('scroll', () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(update); }, { passive: true });
+  track.addEventListener('pointerdown', () => { target = current; }, { passive: true });
+  new ResizeObserver(() => go(current, true)).observe(track);
+  controls.hidden = false;
+  update();
+})();
+
+// Store-to-comparison navigation preserves the origin and returns keyboard focus.
+(() => {
+  let origin;
+  let originArea;
+  let storeId;
+  const back = document.getElementById('equipment-return');
+  const status = document.getElementById('equipment-selection-status');
+  const wrap = document.getElementById('equipment-table-wrap');
+  document.querySelectorAll('[data-equipment-store]').forEach(link => {
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      storeId = link.dataset.equipmentStore;
+      const row = document.querySelector(`.equipment-table tr[data-store-id="${storeId}"]`);
+      if (!row) return;
+      const area = document.querySelector(`.store-card[data-store-id="${storeId}"]`)?.dataset.area;
+      setEquipmentArea(area || 'all');
+      origin = link;
+      originArea = document.querySelector('.store-filter-btn.active')?.dataset.areaFilter || 'all';
+      document.querySelectorAll('.equipment-table tr.is-selected').forEach(item => item.classList.remove('is-selected'));
+      row.classList.add('is-selected');
+      const headings = [...document.querySelectorAll('.equipment-table thead th')].slice(1);
+      [...row.querySelectorAll('td[data-status]')].forEach((cell, index) => {
+        if (cell.querySelector('.equipment-cell-heading')) return;
+        const label = document.createElement('span');
+        label.className = 'equipment-cell-heading';
+        label.textContent = headings[index]?.textContent.trim() || '';
+        cell.prepend(label);
+      });
+      row.tabIndex = -1;
+      status.textContent = `${row.querySelector('th').textContent.trim()}の設備・利用条件`;
+      back.hidden = false;
+      wrap.scrollLeft = 0;
+      row.scrollIntoView({ block: 'center', inline: 'nearest', behavior: event.detail === 0 || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      row.focus({ preventScroll: true });
+    });
+  });
+  back.addEventListener('click', () => {
+    if (!origin) return;
+    const card = document.querySelector(`.store-card[data-store-id="${storeId}"]`);
+    if (card.classList.contains('is-hidden')) {
+      const filter = document.querySelector(`.store-filter-btn[data-area-filter="${originArea}"]`) || document.querySelector('.store-filter-btn[data-area-filter="all"]');
+      filter.click();
+    }
+    card.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+    origin.focus({ preventScroll: true });
+  });
+})();
+
+// Small-screen navigation and native modal focus stay in the browser's normal model.
+(() => {
+  const toggle = document.querySelector('.nav-toggle');
+  const nav = document.getElementById('header-navigation');
+  const close = () => { toggle.setAttribute('aria-expanded', 'false'); nav.classList.remove('is-open'); };
+  toggle.addEventListener('click', () => { const open = toggle.getAttribute('aria-expanded') !== 'true'; toggle.setAttribute('aria-expanded', String(open)); nav.classList.toggle('is-open', open); });
+  nav.addEventListener('click', event => { if (event.target.closest('a')) close(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { close(); toggle.focus(); } });
+  document.addEventListener('click', event => { if (!event.target.closest('.site-header')) close(); });
+  matchMedia('(min-width: 1024px)').addEventListener('change', close);
+  document.querySelectorAll('img[onclick]').forEach(image => image.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); image.click(); } }));
+  document.querySelectorAll('#rule-modal, #lightbox').forEach(dialog => dialog.addEventListener('keydown', event => {
+    if (event.key !== 'Tab') return;
+    const items = [...dialog.querySelectorAll('button, a[href], [tabindex="0"]')].filter(item => item.getClientRects().length);
+    const first = items[0], last = items.at(-1);
+    if ((!event.shiftKey && document.activeElement === last) || (event.shiftKey && document.activeElement === first)) { event.preventDefault(); (event.shiftKey ? last : first)?.focus(); }
+  }));
+  document.getElementById('rule-modal').addEventListener('cancel', event => { event.preventDefault(); closeRuleModal(); });
+  document.getElementById('lightbox').addEventListener('cancel', event => { event.preventDefault(); closeLightbox(); });
+  document.querySelectorAll('.tab-btn').forEach(button => button.setAttribute('aria-pressed', String(button.classList.contains('active'))));
+})();
+
+// Equipment comparison: one geographic area at a time; all original data stays in the table.
+function setEquipmentArea(area) {
+  const buttons = [...document.querySelectorAll('[data-equipment-area]')];
+  const region = buttons.find(button => button.dataset.equipmentArea === area);
+  if (!region) return;
+  let count = 0;
+  document.querySelectorAll('.equipment-table tbody tr[data-store-id]').forEach(row => {
+    const card = document.querySelector(`.store-card[data-store-id="${row.dataset.storeId}"]`);
+    row.hidden = area !== 'all' && card?.dataset.area !== area;
+    if (!row.hidden) count++;
+  });
+  buttons.forEach(button => {
+    const selected = button === region;
+    button.classList.toggle('active', selected);
+    button.setAttribute('aria-pressed', String(selected));
+  });
+  document.getElementById('equipment-area-status').textContent = `${region.textContent}：${count}店舗`;
+  const wrap = document.getElementById('equipment-table-wrap');
+  if (wrap) wrap.scrollTop = 0;
+}
+document.querySelectorAll('[data-equipment-area]').forEach(button => {
+  button.addEventListener('click', () => {
+    setEquipmentArea(button.dataset.equipmentArea);
+    document.querySelectorAll('.equipment-table tr.is-selected').forEach(row => row.classList.remove('is-selected'));
+    document.getElementById('equipment-selection-status').textContent = '表内を横にスクロールして、8種目の対応状況をご確認ください。';
+  });
+});
+document.addEventListener('DOMContentLoaded', () => setEquipmentArea('tokyo'));
