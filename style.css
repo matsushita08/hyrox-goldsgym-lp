@@ -177,6 +177,7 @@ main > .stores#stores { background:var(--paper); padding-top:clamp(34px,4vw,60px
 .store-card { background:white; display:flex; flex-direction:column; border-radius:var(--radius); overflow:hidden; box-shadow:0 3px 14px #1414210a; scroll-margin-top:20px }
 .store-picture { position:relative; isolation:isolate; height:clamp(175px,14vw,220px); background:#ddd }
 .store-img { height:100%; width:100%; object-fit:cover }
+.store-order-motoyawata .store-img { object-position:50% 68% }
 .pref-tag,.save { position:absolute; border-radius:50px; background:#fffffff0; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px) }
 .pref-tag { left:16px; top:18px; font-size:13px; font-weight:600; line-height:30px; padding:0 12px }
 .save,.close,.rule-modal-close,.lightbox-close,[data-store-condition-close] { width:44px; height:44px; display:grid; place-items:center; border-radius:50%; flex:none }

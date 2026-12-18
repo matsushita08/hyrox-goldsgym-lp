@@ -288,6 +288,18 @@ const STORES = [
     "gmapUrl": "https://maps.app.goo.gl/jrv64QJYb6ewbApj6",
     "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3240.571584852912!2d139.9938278!3d35.687549499999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60187fc12cb002bb:0x5dfafdab0d014319!2z44K044O844Or44OJ44K444OgIOWNl-iIueapi-WNg-iRiQ!5e0!3m2!1sja!2sjp!4v1791267059070!5m2!1sja!2sjp"
   },
+  {
+    id: 'motoyawata',
+    pref: '千葉県',
+    keywords: 'もとやわたえき けいせいやわたえき いちかわ パティオ Motoyawata Moto-Yawata ゴールドジム本八幡千葉店',
+    name: '本八幡千葉',
+    area: 'kanto',
+    access: 'JR総武線 本八幡駅北口から徒歩30秒／都営新宿線 本八幡駅A2出口から徒歩1分／京成本線 京成八幡駅2番出口から徒歩4分',
+    gmapUrl: 'https://maps.app.goo.gl/3kSgXwAW2aYHsXxh7',
+    embedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3239.199000555677!2d139.9275016!3d35.7213241!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x601886d068e7d66f%3A0xb94c09a2d4214ca1!2z44K044O844Or44OJ44K444OgIOacrOWFq-W5oeWNg-iRiQ!5e0!3m2!1sja!2sjp!4v1791266843407!5m2!1sja!2sjp',
+    alternateLabel: '他メーカー・条件違い',
+    conditions: 'HYROXの利用時間・予約・追加料金は店舗にご確認ください。'
+  },
 {
     id: 'totsuka',
     pref: '神奈川県',
@@ -615,6 +627,7 @@ const membership = {
   hakata: ['commercial-mall-hakata', [full(10670), day(8800, '月〜土・祝', '7:00'), weekend(7700), visitor(2860)]],
   tsudanuma: ['tsudanuma-chiba', [full(11550), day(9900, '月〜土'), weekend(8250), visitor(3080)]],
   minamifunabashi: ['minamifunabashi-chiba', regular],
+  motoyawata: ['motoyawata-chiba', [full(11550), day(9900, '月〜土・祝', '7:00'), weekend(8250), visitor(3080)]],
   totsuka: ['totsuka-kanagawa', [full(11660), day(9900), weekend(8250), visitor(3080)]]
 };
 
@@ -667,9 +680,12 @@ function updateSaved() {
     save.title = save.getAttribute('aria-label');
   }
 }
+function practiceGroups(store) {
+  return [['same', '本番と同じ器具'], ['pending', store.alternateLabel || '代替設備で練習']];
+}
 function describeEquipment(store) {
   const practice = el('div', 'practice');
-  for (const [status, label] of [['same','本番と同じ器具'], ['pending','代替設備で練習']]) {
+  for (const [status, label] of practiceGroups(store)) {
     const group = exercises.filter((_, i) => store.status[i] === status);
     if (!group.length) continue;
     const title = el('h4', status, label);
@@ -711,7 +727,7 @@ function prepareStore(store) {
   const primary = $('.store-primary', card);
   primary.setAttribute('aria-haspopup', 'dialog');
   primary.onclick = event => { event.preventDefault(); openEquipment(store); };
-  const condition = el('p', 'conditions', 'スクール・イベント時は利用制限があります。利用時間や予約、追加料金は店舗へご確認ください。');
+  const condition = el('p', 'conditions', store.conditions || 'スクール・イベント時は利用制限があります。利用時間や予約、追加料金は店舗へご確認ください。');
   condition.prepend(el('strong','','利用条件　'));
   const slot = $('.store-condition-slot', card);
   const time = $('.store-links a[href*="/news/"]', card);
@@ -746,7 +762,7 @@ function renderResults() {
   const active = !!(savedOnly || pref.value || workout.value || search.value);
   const results = $('#store-results');
   results.textContent = (savedOnly ? '保存済み ' : '') + count + '店舗';
-  if (index >= 0) results.append(el('span', '', exercises[index].subtitle + '（代替設備を含む）'));
+  if (index >= 0) results.append(el('span', '', exercises[index].subtitle + '（代替設備・条件違いを含む）'));
   $('#store-filter-reset').hidden = !active;
   $('#store-empty').hidden = !!count;
   const noSaves = savedOnly && !saved.size;
@@ -860,7 +876,7 @@ function openEquipment(store, fromTable = false) {
   $('#sheet-name').textContent = name;
   const groups = $('#exercise-groups');
   groups.replaceChildren();
-  for (const [type, label] of [['same','本番と同じ器具'], ['pending','代替設備で練習'], ['soon','導入予定'], ['none','実施不可']]) {
+  for (const [type, label] of [...practiceGroups(store), ['soon','導入予定'], ['none','実施不可']]) {
     const items = exercises.filter((_, index) => status[index] === type);
     if (!items.length) continue;
     const group = el('section', 'exercise-group ' + type);
@@ -913,6 +929,8 @@ function openEquipment(store, fromTable = false) {
 }
 $('#equipment-return').onclick = () => sheet.close();
 STORES.forEach(prepareStore);
+const initialStore = storeById(new URLSearchParams(location.search).get('store'));
+if (initialStore) search.value = initialStore.name;
 updateSaved();
 renderResults();
 setEquipmentArea('tokyo');
