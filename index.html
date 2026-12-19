@@ -8,6 +8,16 @@
   <link rel="preload" as="font" href="assets/fonts/hero-latin.ttf" type="font/ttf" crossorigin>
   <link rel="preload" as="font" href="assets/fonts/hero-jp.ttf" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css?v=erg-check">
+  <style>
+    .equipment-table [data-practice="alternate"] .equipment-symbol,
+    .equipment-legend [data-practice="alternate"] {
+      display:inline-grid; place-items:center; width:29px; height:29px;
+      border-radius:50%; background:#dceffd; color:#12466a; line-height:1;
+    }
+    .equipment-table [data-practice="alternate"] .equipment-status-label { color:#12466a; font-weight:700 }
+    .equipment-table [data-practice="check"] .equipment-symbol,
+    .equipment-legend [data-practice="check"] { color:#52525b }
+  </style>
   <link rel="icon" href="assets/images/golds-gym-official-symbol.svg">
   <meta name="theme-color" content="#0b0b0c">
 </head>
@@ -687,9 +697,9 @@
       <p class="lead">店舗名を選ぶと、種目ごとの設備や問い合わせ先を確認できます。</p>
       <div class="equipment-legend" aria-label="設備記号の説明">
         <span><strong data-status="same">○</strong> 本番と同じ器具</span>
-        <span><strong data-status="pending">△</strong> 代替設備・条件違い・要確認</span>
+        <span><strong data-practice="alternate">△</strong> 別の器具・条件で練習可</span>
         <span><strong data-status="none">✕</strong> 実施不可</span>
-        <span><strong data-status="soon">…</strong> 導入予定</span><span><strong>？</strong> 未確認</span>
+        <span><strong data-status="soon">…</strong> 導入予定</span><span><strong data-practice="check">？</strong> 店舗へ要確認</span>
       </div>
       <div class="equipment-area-tabs" role="group" aria-label="設備比較のエリアを選択"><button type="button" class="equipment-area-btn active" data-equipment-area="tokyo" aria-pressed="true" aria-controls="equipment-table-wrap">東京</button><button type="button" class="equipment-area-btn" data-equipment-area="kanto" aria-pressed="false" aria-controls="equipment-table-wrap">関東（東京以外）</button><button type="button" class="equipment-area-btn" data-equipment-area="tokai" aria-pressed="false" aria-controls="equipment-table-wrap">東海</button><button type="button" class="equipment-area-btn" data-equipment-area="kansai" aria-pressed="false" aria-controls="equipment-table-wrap">関西</button><button type="button" class="equipment-area-btn" data-equipment-area="kyushu" aria-pressed="false" aria-controls="equipment-table-wrap">九州</button><button type="button" class="equipment-area-btn" data-equipment-area="all" aria-pressed="false" aria-controls="equipment-table-wrap">すべて</button></div><p class="equipment-area-status" id="equipment-area-status" aria-live="polite"></p>
       <p class="equipment-scroll-hint">表を左右に動かすと全8種目を確認できます。</p>
@@ -711,44 +721,44 @@
           <tbody>
             <tr data-store-id="toyocho">
               <th scope="row">東陽町スーパーセンター</th>
-              <td data-status="pending"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備</span></td>
+              <td data-status="pending" data-practice="alternate"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備で練習可</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
-              <td data-status="pending"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備</span></td>
+              <td data-status="pending" data-practice="alternate"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備で練習可</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
             </tr>
             <tr data-store-id="urayasu">
               <th scope="row">浦安千葉</th>
-              <td data-status="pending"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">利用は要確認</span></td>
+              <td data-status="pending" data-practice="check"><span class="equipment-symbol" aria-hidden="true">？</span><span class="equipment-status-label">利用は要確認</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
-              <td data-status="pending"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">機種は要確認</span></td>
+              <td data-status="pending" data-practice="check"><span class="equipment-symbol" aria-hidden="true">？</span><span class="equipment-status-label">機種は要確認</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
-              <td data-status="pending" data-note="ターゲットなし"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備</span><small class="equipment-cell-note">ターゲットなし</small></td>
+              <td data-status="pending" data-practice="alternate" data-note="ターゲットなし"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備で練習可</span><small class="equipment-cell-note">ターゲットなし</small></td>
             </tr>
             <tr data-store-id="chiba">
               <th scope="row">千葉ニュータウン</th>
-              <td data-status="pending"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備</span></td>
+              <td data-status="pending" data-practice="alternate"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備で練習可</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
-              <td data-status="pending"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備</span></td>
+              <td data-status="pending" data-practice="alternate"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備で練習可</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
-              <td data-status="pending" data-note="ターゲットなし"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備</span><small class="equipment-cell-note">ターゲットなし</small></td>
+              <td data-status="pending" data-practice="alternate" data-note="ターゲットなし"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備で練習可</span><small class="equipment-cell-note">ターゲットなし</small></td>
             </tr>
             <tr data-store-id="makuhari">
               <th scope="row">幕張ベイパークアリーナ</th>
-              <td data-status="pending"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備</span></td>
-              <td data-status="pending" data-note="TANK"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備</span><small class="equipment-cell-note">TANK</small></td>
-              <td data-status="pending" data-note="TANK"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備</span><small class="equipment-cell-note">TANK</small></td>
-              <td data-status="pending"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備</span></td>
-              <td data-status="pending"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備</span></td>
+              <td data-status="pending" data-practice="alternate"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備で練習可</span></td>
+              <td data-status="pending" data-practice="alternate" data-note="TANK"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備で練習可</span><small class="equipment-cell-note">TANK</small></td>
+              <td data-status="pending" data-practice="alternate" data-note="TANK"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備で練習可</span><small class="equipment-cell-note">TANK</small></td>
+              <td data-status="pending" data-practice="alternate"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備で練習可</span></td>
+              <td data-status="pending" data-practice="alternate"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備で練習可</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
@@ -777,22 +787,22 @@
             </tr>
             <tr data-store-id="harajuku-tokyo">
               <th scope="row">原宿東京</th>
-              <td data-status="pending"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備</span></td>
+              <td data-status="pending" data-practice="alternate"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備で練習可</span></td>
               <td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td>
               <td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
-              <td data-status="pending"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備</span></td>
+              <td data-status="pending" data-practice="alternate"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備で練習可</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
             </tr>
             <tr data-store-id="harajuku-annex">
               <th scope="row">原宿ANNEX</th>
-              <td data-status="pending"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備</span></td>
+              <td data-status="pending" data-practice="alternate"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備で練習可</span></td>
               <td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td>
               <td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
-              <td data-status="pending"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備</span></td>
+              <td data-status="pending" data-practice="alternate"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備で練習可</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
@@ -802,7 +812,7 @@
               <td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td>
               <td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td>
               <td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td>
-              <td data-status="pending"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備</span></td>
+              <td data-status="pending" data-practice="alternate"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備で練習可</span></td>
               <td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
@@ -810,58 +820,58 @@
             </tr>
             <tr data-store-id="saitama">
               <th scope="row">さいたまスーパーアリーナ</th>
-              <td data-status="pending"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備</span></td>
+              <td data-status="pending" data-practice="alternate"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備で練習可</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
-              <td data-status="pending"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備</span></td>
+              <td data-status="pending" data-practice="alternate"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備で練習可</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="soon"><span class="equipment-symbol" aria-hidden="true">…</span><span class="equipment-status-label">導入予定</span></td>
             </tr>
             <tr data-store-id="hamamatsu">
               <th scope="row">浜松静岡</th>
-              <td data-status="pending"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備</span></td>
+              <td data-status="pending" data-practice="alternate"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備で練習可</span></td>
               <td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td>
               <td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
-              <td data-status="pending"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">導入は要確認</span></td>
+              <td data-status="pending" data-practice="check"><span class="equipment-symbol" aria-hidden="true">？</span><span class="equipment-status-label">導入は要確認</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="none" data-note="壁なし"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span><small class="equipment-cell-note">壁なし</small></td>
             </tr>
             <tr data-store-id="kashihara">
               <th scope="row">橿原奈良</th>
-              <td data-status="pending"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備</span></td>
+              <td data-status="pending" data-practice="alternate"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備で練習可</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
-              <td data-status="pending"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備</span></td>
-              <td data-status="pending"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備</span></td>
+              <td data-status="pending" data-practice="alternate"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備で練習可</span></td>
+              <td data-status="pending" data-practice="alternate"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備で練習可</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
             </tr>
             <tr data-store-id="hakata">
               <th scope="row">コマーシャルモール博多</th>
-              <td data-status="pending"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備</span></td>
+              <td data-status="pending" data-practice="alternate"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備で練習可</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
-              <td data-status="pending"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備</span></td>
+              <td data-status="pending" data-practice="alternate"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備で練習可</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
             </tr>
-            <tr data-store-id="minamifunabashi"><th scope="row">南船橋千葉</th><td data-status="pending"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備</span></td><td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td><td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td><td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td><td data-status="pending"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備</span></td><td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td><td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td><td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td></tr>
-            <tr data-store-id="tsudanuma"><th scope="row">津田沼千葉</th><td data-status="pending"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備</span></td><td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td><td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td><td data-status="pending"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備</span></td><td data-status="pending"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備</span></td><td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td><td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td><td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td></tr>
-            <tr data-store-id="totsuka"><th scope="row">戸塚神奈川</th><td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td><td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td><td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td><td data-status="pending"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備</span></td><td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td><td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td><td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td><td data-status="pending"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備</span></td></tr>
+            <tr data-store-id="minamifunabashi"><th scope="row">南船橋千葉</th><td data-status="pending" data-practice="alternate"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備で練習可</span></td><td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td><td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td><td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td><td data-status="pending" data-practice="alternate"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備で練習可</span></td><td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td><td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td><td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td></tr>
+            <tr data-store-id="tsudanuma"><th scope="row">津田沼千葉</th><td data-status="pending" data-practice="alternate"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備で練習可</span></td><td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td><td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td><td data-status="pending" data-practice="alternate"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備で練習可</span></td><td data-status="pending" data-practice="alternate"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備で練習可</span></td><td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td><td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td><td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td></tr>
+            <tr data-store-id="totsuka"><th scope="row">戸塚神奈川</th><td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td><td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td><td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td><td data-status="pending" data-practice="alternate"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備で練習可</span></td><td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td><td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td><td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td><td data-status="pending" data-practice="alternate"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">代替設備で練習可</span></td></tr>
             <tr data-store-id="motoyawata">
               <th scope="row">本八幡千葉</th>
-              <td data-status="pending"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">他メーカー・条件違い</span></td>
+              <td data-status="pending" data-practice="alternate"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">別の器具・条件で練習可</span></td>
               <td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td>
               <td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td>
-              <td data-status="pending"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">他メーカー・条件違い</span></td>
-              <td data-status="pending"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">他メーカー・条件違い</span></td>
+              <td data-status="pending" data-practice="alternate"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">別の器具・条件で練習可</span></td>
+              <td data-status="pending" data-practice="alternate"><span class="equipment-symbol" aria-hidden="true">△</span><span class="equipment-status-label">別の器具・条件で練習可</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td>
