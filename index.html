@@ -31,6 +31,19 @@
       min-height: 44px; font-size: 14px; font-weight: 600;
       text-decoration: underline; text-underline-offset: 3px;
     }
+    /* Single-store results: show the whole photo centered in its frame. */
+    .stores-grid.single .store-card > .store-picture {
+      height: auto; aspect-ratio: 4 / 3; align-self: stretch;
+      background: #f2f2f4;
+    }
+    .stores-grid.single .store-picture > .store-img {
+      display: block; width: 100%; height: 100%;
+      object-fit: contain; object-position: center;
+    }
+    @media (min-width: 840px) {
+      .stores-grid.single .store-card > .store-picture { aspect-ratio: auto; min-height: 0 }
+      .stores-grid.single .store-picture > .store-img { position: absolute; inset: 0 }
+    }
   </style>
   <link rel="icon" href="assets/images/golds-gym-official-symbol.svg">
   <meta name="theme-color" content="#0b0b0c">
