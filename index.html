@@ -17,6 +17,20 @@
     .equipment-table [data-practice="alternate"] .equipment-status-label { color:#12466a; font-weight:700 }
     .equipment-table [data-practice="check"] .equipment-symbol,
     .equipment-legend [data-practice="check"] { color:#52525b }
+    /* Hamamatsu: keep the full 4:3 equipment photo, even in single-store view. */
+    .store-order-hamamatsu .store-picture {
+      height: auto; aspect-ratio: 4 / 3; align-self: start;
+      background: #f2f2f4;
+    }
+    .store-order-hamamatsu .store-img {
+      display: block; position: static; width: 100%; height: 100%;
+      object-fit: contain; filter: contrast(1.08) brightness(1.025);
+    }
+    .store-order-hamamatsu .store-photo-full {
+      display: inline-flex; align-items: center; align-self: flex-start;
+      min-height: 44px; font-size: 14px; font-weight: 600;
+      text-decoration: underline; text-underline-offset: 3px;
+    }
   </style>
   <link rel="icon" href="assets/images/golds-gym-official-symbol.svg">
   <meta name="theme-color" content="#0b0b0c">
@@ -300,6 +314,7 @@
             <h3><img class="store-brand-logo" src="assets/images/golds-gym-official-symbol.svg" alt="GOLD'S GYM" width="44" height="44"><span>浜松静岡</span></h3>
             <p class="store-state">HYROXエリア プレオープン</p>
             <p class="store-nearest">JR浜松駅より徒歩7分</p>
+            <a class="store-photo-full" href="assets/mobile/hamamatsu-20261219.jpg" target="_blank" rel="noopener" aria-label="浜松静岡店の写真を拡大（新しいタブ）">写真を拡大</a>
             <p class="erg-info">ローイングの導入状況は、店舗へご確認ください。</p>
 
             <a class="store-primary" href="#equipment" data-equipment-store="hamamatsu">設備・利用条件を見る<i data-icon="right"></i></a>
