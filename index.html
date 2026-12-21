@@ -44,6 +44,19 @@
       .stores-grid.single .store-card > .store-picture { aspect-ratio: auto; min-height: 0 }
       .stores-grid.single .store-picture > .store-img { position: absolute; inset: 0 }
     }
+    /* The image fills the first screen; the store finder stays in normal flow. */
+    .hero > .hero-content {
+      min-height: 100vh; min-height: 100svh;
+      padding-bottom: max(90px, calc(72px + env(safe-area-inset-bottom)));
+    }
+    .hero-scroll-cue {
+      position: absolute; inset: auto 0 max(16px, env(safe-area-inset-bottom));
+      margin-inline: auto; width: max-content; max-width: calc(100% - 32px);
+      min-height: 44px; display: inline-flex; align-items: center; gap: 8px;
+      padding: 4px 13px; color: #fff; font-size: 13px; font-weight: 700;
+      text-shadow: 0 1px 5px #000; border-radius: 30px; background: #10101466;
+    }
+    .hero-scroll-cue:focus-visible { outline: 2px solid #ffe100; outline-offset: 4px }
   </style>
   <link rel="icon" href="assets/images/golds-gym-official-symbol.svg">
   <meta name="theme-color" content="#0b0b0c">
@@ -75,7 +88,7 @@
     <div class="hero-photos" aria-hidden="true">
       <img class="hero-photo" data-exercise="sandbag-lunges" src="assets/hyrox-events/sandbag-lunges.jpeg"
          srcset="assets/mobile/sandbag-lunges.webp 840w, assets/hyrox-events/sandbag-lunges.jpeg 1600w"
-         sizes="(max-width: 740px) 820px, 100vw" width="1600" height="1067" fetchpriority="high"
+         sizes="max(100vw, 150vh)" width="1600" height="1067" fetchpriority="high"
          alt="">
     </div>
     <div class="container hero-content">
@@ -90,6 +103,7 @@
         <a href="#equipment" class="hero-compare">設備を比較する</a>
       </div>
     </div>
+    <a class="hero-scroll-cue" href="#stores"><span aria-hidden="true">↓</span>スクロールして見る</a>
     <button class="photo-toggle" type="button" hidden aria-label="写真の自動切り替えを一時停止">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path class="pause-mark" d="M6 5h4v14H6zm8 0h4v14h-4z"/>
