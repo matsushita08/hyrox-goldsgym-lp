@@ -17,6 +17,7 @@
     .equipment-table [data-practice="alternate"] .equipment-status-label { color:#12466a; font-weight:700 }
     .equipment-table [data-practice="check"] .equipment-symbol,
     .equipment-legend [data-practice="check"] { color:#52525b }
+    .equipment-table .coming-soon-label { display:inline-block; background:#ffe000; color:#171717; font-weight:800; padding:4px 7px; border-radius:4px; white-space:nowrap; line-height:1.25; }
     .practice h4.space, .practice h4.space-limited { margin-top:12px }
     .practice h4.space-limited svg { background:#e7e7ec }
     /* Hamamatsu: keep the full 4:3 equipment photo, even in single-store view. */
@@ -860,7 +861,7 @@
               <td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
-              <td data-status="none" data-note="壁なし"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span><small class="equipment-cell-note">壁なし</small></td>
+              <td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td>
             </tr>
             <tr data-store-id="saitama">
               <th scope="row">さいたまスーパーアリーナ</th>
@@ -879,10 +880,10 @@
               <td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td>
               <td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td>
               <td data-status="same" data-space="space"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">実施スペース有</span></td>
-              <td data-status="soon"><span class="equipment-symbol" aria-hidden="true">…</span><span class="equipment-status-label">COMING SOON</span></td>
+              <td data-status="soon"><span class="equipment-symbol" aria-hidden="true">…</span><span class="equipment-status-label coming-soon-label">COMING SOON</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
               <td data-status="same"><span class="equipment-symbol" aria-hidden="true">○</span><span class="equipment-status-label">本番と同じ器具</span></td>
-              <td data-status="none" data-note="壁なし"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span><small class="equipment-cell-note">壁なし</small></td>
+              <td data-status="none"><span class="equipment-symbol" aria-hidden="true">×</span><span class="equipment-status-label">実施不可</span></td>
             </tr>
             <tr data-store-id="kashihara">
               <th scope="row">橿原奈良</th>
@@ -1075,6 +1076,6 @@
     </div>
   </dialog>
 
-  <script src="script.js?v=20261223-equip3"></script>
+  <script src="script.js?v=20261223-equip4"></script>
 </body>
 </html>
