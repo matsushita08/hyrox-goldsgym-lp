@@ -300,7 +300,7 @@ const STORES = [
     access: 'JR総武線 本八幡駅北口から徒歩30秒／都営新宿線 本八幡駅A2出口から徒歩1分／京成本線 京成八幡駅2番出口から徒歩4分',
     gmapUrl: 'https://maps.app.goo.gl/3kSgXwAW2aYHsXxh7',
     embedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3239.199000555677!2d139.9275016!3d35.7213241!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x601886d068e7d66f%3A0xb94c09a2d4214ca1!2z44K044O844Or44OJ44K444OgIOacrOWFq-W5oeWNg-iRiQ!5e0!3m2!1sja!2sjp!4v1791266843407!5m2!1sja!2sjp',
-    alternateLabel: '他メーカー・条件違い',
+    alternateLabel: '代替設備で練習可',
     conditions: 'HYROXの利用時間・予約・追加料金は店舗にご確認ください。'
   },
 {
