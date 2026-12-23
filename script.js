@@ -190,7 +190,7 @@ const STORES = [
   },
   {
     id: 'urayasu',
-    alternateLabel: '代替設備・要確認',
+    alternateLabel: '練習可',
     pref: '千葉県',
     keywords: 'うらやす',
     name: '浦安千葉',
@@ -261,7 +261,7 @@ const STORES = [
   },
   {
     id: 'hamamatsu',
-    alternateLabel: '代替設備・要確認',
+    alternateLabel: '代替設備で練習可',
     pref: '静岡県',
     keywords: 'はままつ',
     "name": "浜松静岡",
@@ -683,7 +683,7 @@ function updateSaved() {
   }
 }
 function practiceGroups(store) {
-  return [['same', '本番と同じ器具'], ['pending', store.alternateLabel || '代替設備で練習']];
+  return [['same', '本番と同じ器具'], ['space', '実施スペース有'], ['space-limited', '実施スペース有（条件あり）'], ['pending', store.alternateLabel || '代替設備で練習']];
 }
 function describeEquipment(store) {
   const practice = el('div', 'practice');
@@ -691,7 +691,7 @@ function describeEquipment(store) {
     const group = exercises.filter((_, i) => store.status[i] === status);
     if (!group.length) continue;
     const title = el('h4', status, label);
-    title.prepend(icon(status === 'same' ? 'check' : 'alt'));
+    title.prepend(icon(['same','space'].includes(status) ? 'check' : 'alt'));
     const names = el('p', 'event-names');
     group.forEach(item => names.append(el('span', '', item.subtitle)));
     practice.append(title, names);
@@ -702,7 +702,7 @@ function prepareStore(store) {
   const {id, name} = store;
   const card = store.card = $('.store-card[data-store-id="' + id + '"]');
   store.row = $('.equipment-table tr[data-store-id="' + id + '"]');
-  store.status = $$('td', store.row).map(td => td.dataset.status);
+  store.status = $('td', store.row).map(td => td.dataset.space || td.dataset.status);
   store.searchText = normalize([name, store.pref, store.keywords, store.access, $('.store-addr', card).textContent].join(' '));
   grid.append(card);
   const rowLink = el('button', 'table-store', name);
@@ -758,7 +758,7 @@ function renderResults() {
     (!savedOnly || saved.has(store.id)) &&
     (!pref.value || pref.value === store.pref) &&
     terms.every(term => store.searchText.includes(term)) &&
-    (index < 0 || ['same', 'pending'].includes(store.status[index]))
+    (index < 0 || ['same', 'pending', 'space', 'space-limited'].includes(store.status[index]))
   );
   const count = matches.length;
   const active = !!(savedOnly || pref.value || workout.value || search.value);
@@ -878,7 +878,7 @@ function openEquipment(store, fromTable = false) {
   $('#sheet-name').textContent = name;
   const groups = $('#exercise-groups');
   groups.replaceChildren();
-  for (const [type, label] of [...practiceGroups(store), ['soon','導入予定'], ['none','実施不可']]) {
+  for (const [type, label] of [...practiceGroups(store), ['soon',store.id === 'hamamatsu' ? 'COMING SOON（導入予定）' : '導入予定'], ['none','実施不可']]) {
     const items = exercises.filter((_, index) => status[index] === type);
     if (!items.length) continue;
     const group = el('section', 'exercise-group ' + type);
