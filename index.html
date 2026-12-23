@@ -20,42 +20,57 @@
     .equipment-table .coming-soon-label { display:inline-block; background:#ffe000; color:#171717; font-weight:800; padding:4px 7px; border-radius:4px; white-space:nowrap; line-height:1.25; }
     .practice h4.space, .practice h4.space-limited { margin-top:12px }
     .practice h4.space-limited svg { background:#e7e7ec }
-    /* Hamamatsu: keep the full 4:3 equipment photo, even in single-store view. */
-    .store-order-hamamatsu .store-picture {
-      height: auto; aspect-ratio: 4 / 3; align-self: start;
-      background: #f2f2f4;
-    }
-    .store-order-hamamatsu .store-img {
-      display: block; position: static; width: 100%; height: 100%;
-      object-fit: contain; filter: contrast(1.08) brightness(1.025);
-    }
     .store-order-hamamatsu .store-photo-full {
       display: inline-flex; align-items: center; align-self: flex-start;
       min-height: 44px; font-size: 14px; font-weight: 600;
       text-decoration: underline; text-underline-offset: 3px;
     }
-    /* Store list: show whole source photos without clipping; use a uniform photo frame. */
-    .stores-grid:not(.single) .store-card > .store-picture {
-      height:auto; aspect-ratio:4 / 3; background:#f2f2f4;
-      overflow:hidden;
+
+    /* Store photography */
+    .stores-grid .store-card > .store-picture {
+      position:relative; flex:none; overflow:hidden; height:auto;
+      aspect-ratio:4/3; width:100%; align-self:start; background:#262628;
+      container-type:inline-size;
     }
-    .stores-grid:not(.single) .store-picture > .store-img {
-      display:block; position:absolute; inset:0; width:100%; height:100%;
-      object-fit:contain; object-position:center;
+    .store-picture::before {
+      content:""; position:absolute; inset:-12%; z-index:-1;
+      background:var(--matte,none) var(--focus,center) / cover no-repeat;
+      filter:blur(19px) brightness(.76) saturate(.68);
     }
-    /* Single-store results: show the whole photo centered in its frame. */
-    .stores-grid.single .store-card > .store-picture {
-      height: auto; aspect-ratio: 4 / 3; align-self: stretch;
-      background: #f2f2f4;
+    .stores-grid .store-picture > .store-img {
+      display:block; position:absolute; inset:0; height:100%; width:100%;
+      object-fit:contain; object-position:var(--anchor,center); filter:none;
     }
-    .stores-grid.single .store-picture > .store-img {
-      display: block; width: 100%; height: 100%;
-      object-fit: contain; object-position: center;
+    .store-picture .pref-tag { left:10px; top:var(--tag-y,12px) }
+    .store-picture .save { right:8px; top:6px }
+    .store-picture .pref-tag { padding:0 10px }
+    .stores-grid:not(.single) .store-info h3 { min-height:2.6em; line-height:1.3 }
+    @container (max-width:340px) {
+      .store-picture .pref-tag { left:6px; padding:0 7px; font-size:12px }
+      .store-picture .save { right:5px }
     }
-    @media (min-width: 840px) {
-      .stores-grid.single .store-card > .store-picture { aspect-ratio: auto; min-height: 0 }
-      .stores-grid.single .store-picture > .store-img { position: absolute; inset: 0 }
+    @media(min-width:840px) {
+      .stores-grid.single .store-card > .store-picture {
+        aspect-ratio:var(--detail,4/3); align-self:center;
+      }
     }
+    .store-card[data-store-id="toyocho"] { --anchor:50% 30%; --focus:70% 55%; --detail:840/614; --matte:url("assets/mobile/toyocho.webp") }
+    .store-card[data-store-id="urayasu"] { --anchor:47% 50%; --focus:65% 65%; --detail:840/643; --matte:url("assets/mobile/urayasu.webp") }
+    .store-card[data-store-id="chiba"] { --anchor:51% 50%; --focus:62% 80%; --detail:3/4; --matte:url("assets/mobile/chiba-newtown.webp") }
+    .store-card[data-store-id="makuhari"] { --tag-y:10px }
+    .store-card[data-store-id="hamamatsucho"] { --anchor:50% 60%; --focus:50% 65%; --detail:840/473; --matte:url("assets/mobile/hamamatsucho-tokyo.webp") }
+    .store-card[data-store-id="ginza"] { --tag-y:9px }
+    .store-card[data-store-id="harajuku-tokyo"] { --tag-y:14px }
+    .store-card[data-store-id="harajuku-annex"] { --focus:72% 60%; --detail:840/632; --matte:url("assets/mobile/harajuku-annex.webp") }
+    .store-card[data-store-id="maebashi"] { --tag-y:10px }
+    .store-card[data-store-id="saitama"] { --anchor:52% 50%; --focus:54% 74%; --detail:3/4; --matte:url("assets/mobile/saitama-super-arena.webp") }
+    .store-card[data-store-id="hamamatsu"] { --tag-y:10px }
+    .store-card[data-store-id="kashihara"] { --tag-y:9px }
+    .store-card[data-store-id="hakata"] { --focus:60% 70%; --detail:840/628; --matte:url("assets/mobile/hakata-20261026.webp") }
+    .store-card[data-store-id="minamifunabashi"] { --tag-y:9px }
+    .store-card[data-store-id="tsudanuma"] { --anchor:58% 50%; --focus:46% 65%; --detail:840/706; --matte:url("assets/mobile/tsudanuma-20261109.webp") }
+    .store-card[data-store-id="motoyawata"] { --anchor:51% 50%; --focus:40% 75%; --detail:3/4; --matte:url("assets/mobile/motoyawata-chiba.webp") }
+    .store-card[data-store-id="totsuka"] { --anchor:53% 50%; --focus:48% 80%; --detail:3/4; --matte:url("assets/mobile/totsuka-turf-20261110.webp") }
     /* The image fills the first screen; the store finder stays in normal flow. */
     .hero > .hero-content {
       min-height: 100vh; min-height: 100svh;
