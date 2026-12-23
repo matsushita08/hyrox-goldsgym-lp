@@ -702,7 +702,7 @@ function prepareStore(store) {
   const {id, name} = store;
   const card = store.card = $('.store-card[data-store-id="' + id + '"]');
   store.row = $('.equipment-table tr[data-store-id="' + id + '"]');
-  store.status = $('td', store.row).map(td => td.dataset.space || td.dataset.status);
+  store.status = $$('td', store.row).map(td => td.dataset.space || td.dataset.status);
   store.searchText = normalize([name, store.pref, store.keywords, store.access, $('.store-addr', card).textContent].join(' '));
   grid.append(card);
   const rowLink = el('button', 'table-store', name);
