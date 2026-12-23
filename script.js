@@ -190,7 +190,7 @@ const STORES = [
   },
   {
     id: 'urayasu',
-    alternateLabel: '練習可',
+    alternateLabel: '代替設備で練習可',
     pref: '千葉県',
     keywords: 'うらやす',
     name: '浦安千葉',
@@ -211,6 +211,7 @@ const STORES = [
   },
   {
     id: 'chiba',
+    alternateLabel: '代替設備で練習可',
     pref: '千葉県',
     keywords: 'ちばにゅーたうん 印西市',
     name: '千葉ニュータウン',
